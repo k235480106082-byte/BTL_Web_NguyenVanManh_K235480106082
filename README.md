@@ -62,6 +62,8 @@ BTL_Web_NguyenVanManh_K235480106082/
 │   ├── .gitignore
 │   ├── cloudflared/
 │   │   └── config.example.yml                      # Cấu hình ingress mẫu Cloudflare Tunnel
+│   ├── mariadb/
+│   │   └── init.sql                                # Khởi tạo bảng web_lab.sinh_vien
 │   ├── nginx/
 │   │   └── conf.d/
 │   │       └── default.conf                        # Virtual Host 2 website + Reverse Proxy API/PMA/Node-RED
@@ -636,10 +638,10 @@ async function fetchRank() {
 ![Kết quả JSON trực tiếp từ Endpoint API qua tên miền thật](images/08_api_json_endpoint.png)
 *Hình 2.2: Endpoint `https://web1.nguyenmanh05.id.vn/api/students` trả về dữ liệu JSON chuẩn UTF-8 qua giao thức HTTPS.*
 
-2. **Kiểm thử giao diện Web Frontend gọi cả 02 API (`https://web1.nguyenmanh05.id.vn/bt2/`):** Hiển thị bảng danh sách sinh viên, JSON phản hồi và kết quả xếp loại điểm (HTTP 200, không lỗi CORS / Mixed Content):
+2. **Kiểm thử giao diện Web Frontend gọi API (`https://web1.nguyenmanh05.id.vn/bt2/`):** Hiển thị thông tin sinh viên thực hiện, trạng thái thành công (HTTP 200, cùng origin HTTPS, không lỗi CORS / Mixed Content), dữ liệu JSON phản hồi và bảng danh sách 4 sinh viên:
 
 ![Giao diện Frontend gọi API thành công qua tên miền thật](images/09_bt2_frontend_students_rank.png)
-*Hình 2.3: Giao diện Web Bài tập 2 tại `https://web1.nguyenmanh05.id.vn/bt2/` gọi thành công API `/api/students` và `/api/rank?score=8.5` kèm kiểm tra DevTools Network.*
+*Hình 2.3: Giao diện Web Bài tập 2 tại `https://web1.nguyenmanh05.id.vn/bt2/` gọi thành công API `/api/students` qua HTTPS cùng origin (không lỗi CORS / Mixed Content), hiển thị đầy đủ JSON và bảng 4 sinh viên.*
 
 3. **Kiểm thử xử lý lỗi Validation (nhập điểm ngoài phạm vi `[0, 10]`):**
 
