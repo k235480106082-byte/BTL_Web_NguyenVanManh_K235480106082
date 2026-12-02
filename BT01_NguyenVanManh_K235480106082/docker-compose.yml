@@ -1,0 +1,110 @@
+name: btl-web-nguyenvanmanh-k235480106082
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: btl-nguyenvanmanh-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./website1:/var/www/website1:ro
+      - ./website2:/var/www/website2:ro
+      - ../BT02_NguyenVanManh_K235480106082/web:/var/www/bt2:ro
+    networks:
+      - btl-nguyenvanmanh-network
+    restart: unless-stopped
+    depends_on:
+      - nodered
+      - phpmyadmin
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: btl-nguyenvanmanh-nodered
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+      - ./nodered/flows.json:/data/flows.json
+    networks:
+      - btl-nguyenvanmanh-network
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Asia/Ho_Chi_Minh}
+
+  mariadb:
+    image: mariadb:11
+    container_name: btl-nguyenvanmanh-mariadb
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./mariadb/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - btl-nguyenvanmanh-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    environment:
+      - MARIADB_DATABASE=web_lab
+      - MARIADB_USER=webuser
+      - MARIADB_PASSWORD=${MARIADB_PASSWORD}
+      - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD}
+      - TZ=${TZ:-Asia/Ho_Chi_Minh}
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: btl-nguyenvanmanh-phpmyadmin
+    networks:
+      - btl-nguyenvanmanh-network
+    restart: unless-stopped
+    depends_on:
+      - mariadb
+    environment:
+      - PMA_HOST=mariadb
+      - PMA_PORT=3306
+      - PMA_USER=webuser
+      - PMA_PASSWORD=${MARIADB_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD}
+      - UPLOAD_LIMIT=100M
+      - TZ=${TZ:-Asia/Ho_Chi_Minh}
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: btl-nguyenvanmanh-cloudflared
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    networks:
+      - btl-nguyenvanmanh-network
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    depends_on:
+      - nginx
+    environment:
+      - TZ=${TZ:-Asia/Ho_Chi_Minh}
+
+  cloudflared-web2:
+    image: cloudflare/cloudflared:latest
+    container_name: btl-nguyenvanmanh-cloudflared-web2
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN_WEB2}
+    networks:
+      - btl-nguyenvanmanh-network
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    depends_on:
+      - nginx
+    environment:
+      - TZ=${TZ:-Asia/Ho_Chi_Minh}
+
+networks:
+  btl-nguyenvanmanh-network:
+    driver: bridge
+    name: btl-nguyenvanmanh-network
+
+volumes:
+  mariadb_data:
+    name: btl-nguyenvanmanh-mariadb-data
+  nodered_data:
+    name: btl-nguyenvanmanh-nodered-data

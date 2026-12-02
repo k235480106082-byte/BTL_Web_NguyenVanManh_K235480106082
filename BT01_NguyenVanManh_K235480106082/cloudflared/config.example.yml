@@ -1,0 +1,33 @@
+tunnel: TUNNEL_ID_HERE
+credentials-file: /etc/cloudflared/TUNNEL_ID_HERE.json
+
+ingress:
+  - hostname: web1.nguyenmanh05.id.vn
+    service: http://nginx:80
+    originRequest:
+      noTLSVerify: true
+      connectTimeout: 30s
+  - hostname: web2.nguyenmanh05.id.vn
+    service: http://nginx:80
+    originRequest:
+      noTLSVerify: true
+  - hostname: api.nguyenmanh05.id.vn
+    service: http://nginx:80
+    originRequest:
+      noTLSVerify: true
+  - hostname: nodered.nguyenmanh05.id.vn
+    service: http://nginx:80
+    originRequest:
+      noTLSVerify: true
+  - hostname: pma.nguyenmanh05.id.vn
+    service: http://nginx:80
+    originRequest:
+      noTLSVerify: true
+  - service: http_status:404
+
+warp-routing:
+  enabled: false
+
+metrics: 0.0.0.0:2000
+loglevel: info
+retries: 3

@@ -1,0 +1,53 @@
+name: btl-bt2-nguyenvanmanh-k235480106082
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: btl-bt2-nguyenvanmanh-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./web:/var/www/web:ro
+    networks:
+      - btl-bt2-nguyenvanmanh-network
+    restart: unless-stopped
+    depends_on:
+      - nodered
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: btl-bt2-nguyenvanmanh-nodered
+    ports:
+      - "1881:1880"
+    volumes:
+      - nodered_data:/data
+      - ./nodered/flows.json:/data/flows.json
+    networks:
+      - btl-bt2-nguyenvanmanh-network
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Asia/Ho_Chi_Minh}
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: btl-bt2-nguyenvanmanh-cloudflared
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN_API}
+    networks:
+      - btl-bt2-nguyenvanmanh-network
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    depends_on:
+      - nginx
+    environment:
+      - TZ=${TZ:-Asia/Ho_Chi_Minh}
+
+networks:
+  btl-bt2-nguyenvanmanh-network:
+    driver: bridge
+    name: btl-bt2-nguyenvanmanh-network
+
+volumes:
+  nodered_data:
+    name: btl-bt2-nguyenvanmanh-nodered-data

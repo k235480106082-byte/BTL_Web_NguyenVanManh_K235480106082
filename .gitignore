@@ -1,0 +1,25 @@
+# Environment secrets (TUYỆT ĐỐI KHÔNG COMMIT)
+.env
+.env.local
+.env.*.local
+**/.env
+cloudflared/cert.pem
+cloudflared/config.yml
+
+# File đề bài gốc & script chụp tạm
+bài tập lớn - lập_trình_web.txt
+1796046031159_*.jpg
+tools/capture_screen.ps1
+tools/auto_capture_all.ps1
+tools/fix_01_and_10.ps1
+tools/ChupAnh_Va_XuatPDF.bat
+tools/ChupLai_01_va_10.bat
+tools/_report_print_preview.html
+
+# Temporary / build files
+*.tmp
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
