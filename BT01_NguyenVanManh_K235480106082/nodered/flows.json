@@ -9,9 +9,9 @@
     {
         "id": "flow-api",
         "type": "tab",
-        "label": "BT2 - API Students & Rank",
+        "label": "BT2 - RESTful API CRUD (MariaDB)",
         "disabled": false,
-        "info": "Bài tập 2 (kế thừa hạ tầng Bài tập 1):\n- GET /api/students: Trả về danh sách sinh viên JSON\n- GET /api/rank?score=X: Thuật toán xếp loại học lực (thang điểm 10) kèm validation\nSinh viên: Nguyễn Văn Mạnh - MSSV: K235480106082 - Lớp: 59KMT"
+        "info": "Bài tập 2 (kế thừa hạ tầng Bài tập 1 & kết nối trực tiếp MariaDB web_lab.sinh_vien):\n- GET /api/students?q=&rank= : Truy vấn danh sách + Thống kê lớp thời gian thực từ MariaDB\n- POST /api/students : Thêm sinh viên mới vào MariaDB (Parameterized Query chống SQLi)\n- DELETE /api/students/:id : Xóa sinh viên khỏi MariaDB theo ID\n- GET /api/rank?score=X : Thuật toán xếp loại & quy đổi điểm chữ / hệ 4 kèm validation\nSinh viên: Nguyễn Văn Mạnh - MSSV: K235480106082 - Lớp: 59KMT"
     },
     {
         "id": "inject-demo",
@@ -19,13 +19,8 @@
         "z": "flow-demo",
         "name": "Inject Demo",
         "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
+            { "p": "payload" },
+            { "p": "topic", "vt": "str" }
         ],
         "repeat": "",
         "crontab": "",
@@ -36,11 +31,7 @@
         "payloadType": "date",
         "x": 160,
         "y": 140,
-        "wires": [
-            [
-                "function-demo"
-            ]
-        ]
+        "wires": [["function-demo"]]
     },
     {
         "id": "function-demo",
@@ -53,13 +44,9 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 380,
+        "x": 390,
         "y": 140,
-        "wires": [
-            [
-                "debug-demo"
-            ]
-        ]
+        "wires": [["debug-demo"]]
     },
     {
         "id": "debug-demo",
@@ -74,7 +61,7 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 600,
+        "x": 620,
         "y": 140,
         "wires": []
     },
@@ -88,41 +75,111 @@
         "upload": false,
         "swaggerDoc": "",
         "x": 160,
-        "y": 120,
-        "wires": [
-            [
-                "function-students"
-            ]
-        ]
+        "y": 100,
+        "wires": [["function-students"]]
     },
     {
         "id": "function-students",
         "type": "function",
         "z": "flow-api",
-        "name": "Create Students Response",
-        "func": "msg.payload = {\n    ok: 1,\n    msg: \"Thành công\",\n    author: \"Nguyễn Văn Mạnh - K235480106082 - 59KMT\",\n    students: [\n        {\n            id: 1,\n            name: \"Nguyễn Văn Mạnh\",\n            class: \"59KMT\",\n            score: 9.0\n        },\n        {\n            id: 2,\n            name: \"Nguyễn Văn An\",\n            class: \"K59 KMT.K01\",\n            score: 8.5\n        },\n        {\n            id: 3,\n            name: \"Trần Thị Bình\",\n            class: \"K59 KMT.K01\",\n            score: 7.5\n        },\n        {\n            id: 4,\n            name: \"David\",\n            class: \"K59 KMT.K02\",\n            score: 6.5\n        }\n    ]\n};\nmsg.headers = {\n    \"Content-Type\": \"application/json; charset=utf-8\"\n};\nreturn msg;",
+        "name": "Query MariaDB & Compute Stats",
+        "func": "const dbPool = global.get('dbPool');\n\nfunction evalScore(score) {\n    if (score >= 8.5) return { rank: 'Giỏi', grade: 'A', gpa4: 4.0 };\n    if (score >= 8.0) return { rank: 'Khá', grade: 'B+', gpa4: 3.5 };\n    if (score >= 7.0) return { rank: 'Khá', grade: 'B', gpa4: 3.0 };\n    if (score >= 6.5) return { rank: 'Trung bình', grade: 'C+', gpa4: 2.5 };\n    if (score >= 5.5) return { rank: 'Trung bình', grade: 'C', gpa4: 2.0 };\n    if (score >= 5.0) return { rank: 'Trung bình', grade: 'D+', gpa4: 1.5 };\n    if (score >= 4.0) return { rank: 'Yếu', grade: 'D', gpa4: 1.0 };\n    return { rank: 'Yếu', grade: 'F', gpa4: 0.0 };\n}\n\n(async () => {\n    try {\n        const q = (msg.req.query.q || '').trim();\n        const rankFilter = (msg.req.query.rank || '').trim();\n\n        const conditions = [];\n        const params = [];\n\n        if (q) {\n            conditions.push('(ho_ten LIKE ? OR mssv LIKE ? OR lop LIKE ?)');\n            const like = `%${q}%`;\n            params.push(like, like, like);\n        }\n        if (rankFilter) {\n            conditions.push('xep_loai = ?');\n            params.push(rankFilter);\n        }\n\n        const whereSql = conditions.length ? ('WHERE ' + conditions.join(' AND ')) : '';\n        const sql = `SELECT id, mssv, ho_ten, lop, diem_he_10, xep_loai, created_at FROM sinh_vien ${whereSql} ORDER BY id ASC`;\n        const [rows] = await dbPool.execute(sql, params);\n\n        const students = rows.map(r => {\n            const score = Number(r.diem_he_10);\n            const ev = evalScore(score);\n            return {\n                id: r.id,\n                mssv: r.mssv,\n                name: r.ho_ten,\n                class: r.lop,\n                score: score,\n                rank: ev.rank,\n                grade: ev.grade,\n                gpa4: ev.gpa4,\n                created_at: r.created_at\n            };\n        });\n\n        const [allRows] = await dbPool.execute('SELECT diem_he_10, xep_loai FROM sinh_vien');\n        const total = allRows.length;\n        const dist = { 'Giỏi': 0, 'Khá': 0, 'Trung bình': 0, 'Yếu': 0 };\n        let sum = 0, maxScore = 0, minScore = total ? 10 : 0;\n        allRows.forEach(r => {\n            const s = Number(r.diem_he_10);\n            sum += s;\n            if (s > maxScore) maxScore = s;\n            if (s < minScore) minScore = s;\n            const rk = evalScore(s).rank;\n            if (dist[rk] !== undefined) dist[rk]++;\n        });\n\n        msg.statusCode = 200;\n        msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n        msg.payload = {\n            ok: 1,\n            msg: 'Thành công (Dữ liệu trực tiếp từ MariaDB)',\n            source: 'MariaDB (web_lab.sinh_vien)',\n            author: 'Nguyễn Văn Mạnh - K235480106082 - 59KMT',\n            stats: {\n                total: total,\n                filtered: students.length,\n                avgScore: total ? Number((sum / total).toFixed(2)) : 0,\n                maxScore: total ? Number(maxScore.toFixed(2)) : 0,\n                minScore: total ? Number(minScore.toFixed(2)) : 0,\n                distribution: dist\n            },\n            students: students\n        };\n        node.send(msg);\n        node.done();\n    } catch (err) {\n        msg.statusCode = 500;\n        msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n        msg.payload = { ok: 0, msg: 'Lỗi truy vấn MariaDB: ' + err.message, error: 'DB_ERROR' };\n        node.send(msg);\n        node.done();\n    }\n})();\nreturn null;",
         "outputs": 1,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 400,
-        "y": 120,
-        "wires": [
-            [
-                "http-response-students"
-            ]
-        ]
+        "x": 430,
+        "y": 100,
+        "wires": [["http-response-students"]]
     },
     {
         "id": "http-response-students",
         "type": "http response",
         "z": "flow-api",
         "name": "HTTP Response Students",
-        "statusCode": "200",
+        "statusCode": "",
         "headers": {},
-        "x": 640,
-        "y": 120,
+        "x": 700,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "http-in-create-student",
+        "type": "http in",
+        "z": "flow-api",
+        "name": "POST /api/students",
+        "url": "/api/students",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 200,
+        "wires": [["function-create-student"]]
+    },
+    {
+        "id": "function-create-student",
+        "type": "function",
+        "z": "flow-api",
+        "name": "Validate & Insert MariaDB",
+        "func": "const dbPool = global.get('dbPool');\n\nfunction evalScore(score) {\n    if (score >= 8.5) return { rank: 'Giỏi', grade: 'A', gpa4: 4.0 };\n    if (score >= 8.0) return { rank: 'Khá', grade: 'B+', gpa4: 3.5 };\n    if (score >= 7.0) return { rank: 'Khá', grade: 'B', gpa4: 3.0 };\n    if (score >= 6.5) return { rank: 'Trung bình', grade: 'C+', gpa4: 2.5 };\n    if (score >= 5.5) return { rank: 'Trung bình', grade: 'C', gpa4: 2.0 };\n    if (score >= 5.0) return { rank: 'Trung bình', grade: 'D+', gpa4: 1.5 };\n    if (score >= 4.0) return { rank: 'Yếu', grade: 'D', gpa4: 1.0 };\n    return { rank: 'Yếu', grade: 'F', gpa4: 0.0 };\n}\n\n(async () => {\n    try {\n        let body = msg.payload;\n        if (typeof body === 'string') {\n            try { body = JSON.parse(body); } catch (e) { body = {}; }\n        }\n        body = body || {};\n\n        const mssv = String(body.mssv || '').trim().toUpperCase();\n        const name = String(body.name || '').trim();\n        const cls = String(body.class || '').trim();\n        const scoreRaw = body.score;\n\n        if (!mssv || !name || !cls) {\n            msg.statusCode = 400;\n            msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n            msg.payload = { ok: 0, msg: 'Vui lòng nhập đầy đủ MSSV, Họ tên và Lớp', error: 'MISSING_FIELDS' };\n            node.send(msg);\n            node.done();\n            return;\n        }\n\n        const score = Number(scoreRaw);\n        if (scoreRaw === undefined || scoreRaw === '' || isNaN(score) || score < 0 || score > 10) {\n            msg.statusCode = 400;\n            msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n            msg.payload = { ok: 0, msg: 'Điểm hệ 10 phải là số trong khoảng 0 - 10', error: 'INVALID_SCORE' };\n            node.send(msg);\n            node.done();\n            return;\n        }\n\n        const ev = evalScore(score);\n        const [result] = await dbPool.execute(\n            'INSERT INTO sinh_vien (mssv, ho_ten, lop, diem_he_10, xep_loai) VALUES (?, ?, ?, ?, ?)',\n            [mssv, name, cls, score, ev.rank]\n        );\n\n        msg.statusCode = 201;\n        msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n        msg.payload = {\n            ok: 1,\n            msg: 'Đã thêm sinh viên vào MariaDB thành công',\n            student: {\n                id: result.insertId,\n                mssv: mssv,\n                name: name,\n                class: cls,\n                score: score,\n                rank: ev.rank,\n                grade: ev.grade,\n                gpa4: ev.gpa4\n            }\n        };\n        node.send(msg);\n        node.done();\n    } catch (err) {\n        msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n        if (err && err.code === 'ER_DUP_ENTRY') {\n            msg.statusCode = 409;\n            msg.payload = { ok: 0, msg: 'Mã sinh viên (MSSV) đã tồn tại trong cơ sở dữ liệu', error: 'DUPLICATE_MSSV' };\n        } else {\n            msg.statusCode = 500;\n            msg.payload = { ok: 0, msg: 'Lỗi ghi MariaDB: ' + err.message, error: 'DB_ERROR' };\n        }\n        node.send(msg);\n        node.done();\n    }\n})();\nreturn null;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 200,
+        "wires": [["http-response-create"]]
+    },
+    {
+        "id": "http-response-create",
+        "type": "http response",
+        "z": "flow-api",
+        "name": "HTTP Response Create",
+        "statusCode": "",
+        "headers": {},
+        "x": 700,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "http-in-delete-student",
+        "type": "http in",
+        "z": "flow-api",
+        "name": "DELETE /api/students/:id",
+        "url": "/api/students/:id",
+        "method": "delete",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 300,
+        "wires": [["function-delete-student"]]
+    },
+    {
+        "id": "function-delete-student",
+        "type": "function",
+        "z": "flow-api",
+        "name": "Delete Student in MariaDB",
+        "func": "const dbPool = global.get('dbPool');\n\n(async () => {\n    try {\n        const id = Number(msg.req.params.id);\n        if (!Number.isInteger(id) || id <= 0) {\n            msg.statusCode = 400;\n            msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n            msg.payload = { ok: 0, msg: 'ID sinh viên không hợp lệ', error: 'INVALID_ID' };\n            node.send(msg);\n            node.done();\n            return;\n        }\n\n        const [result] = await dbPool.execute('DELETE FROM sinh_vien WHERE id = ?', [id]);\n        if (result.affectedRows === 0) {\n            msg.statusCode = 404;\n            msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n            msg.payload = { ok: 0, msg: 'Không tìm thấy sinh viên cần xóa', error: 'NOT_FOUND' };\n            node.send(msg);\n            node.done();\n            return;\n        }\n\n        msg.statusCode = 200;\n        msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n        msg.payload = { ok: 1, msg: 'Đã xóa sinh viên khỏi MariaDB thành công', deletedId: id };\n        node.send(msg);\n        node.done();\n    } catch (err) {\n        msg.statusCode = 500;\n        msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n        msg.payload = { ok: 0, msg: 'Lỗi xóa MariaDB: ' + err.message, error: 'DB_ERROR' };\n        node.send(msg);\n        node.done();\n    }\n})();\nreturn null;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 300,
+        "wires": [["http-response-delete"]]
+    },
+    {
+        "id": "http-response-delete",
+        "type": "http response",
+        "z": "flow-api",
+        "name": "HTTP Response Delete",
+        "statusCode": "",
+        "headers": {},
+        "x": 700,
+        "y": 300,
         "wires": []
     },
     {
@@ -134,32 +191,24 @@
         "method": "get",
         "upload": false,
         "swaggerDoc": "",
-        "x": 160,
-        "y": 260,
-        "wires": [
-            [
-                "function-rank"
-            ]
-        ]
+        "x": 150,
+        "y": 400,
+        "wires": [["function-rank"]]
     },
     {
         "id": "function-rank",
         "type": "function",
         "z": "flow-api",
-        "name": "Validate & Rank Score",
-        "func": "const scoreParam = msg.req.query.score;\n\n// Validation: thiếu score\nif (scoreParam === undefined || scoreParam === '') {\n    msg.statusCode = 400;\n    msg.payload = {\n        ok: 0,\n        msg: \"Thiếu tham số score\",\n        error: \"MISSING_SCORE\"\n    };\n    msg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\n    return msg;\n}\n\n// Validation: không phải số\nconst score = Number(scoreParam);\nif (isNaN(score)) {\n    msg.statusCode = 400;\n    msg.payload = {\n        ok: 0,\n        msg: \"Score phải là một số hợp lệ\",\n        error: \"INVALID_SCORE\"\n    };\n    msg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\n    return msg;\n}\n\n// Validation: score < 0\nif (score < 0) {\n    msg.statusCode = 400;\n    msg.payload = {\n        ok: 0,\n        msg: \"Score không được nhỏ hơn 0\",\n        error: \"SCORE_TOO_LOW\"\n    };\n    msg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\n    return msg;\n}\n\n// Validation: score > 10\nif (score > 10) {\n    msg.statusCode = 400;\n    msg.payload = {\n        ok: 0,\n        msg: \"Score không được lớn hơn 10\",\n        error: \"SCORE_TOO_HIGH\"\n    };\n    msg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\n    return msg;\n}\n\n// Thuật toán xếp loại học lực & quy đổi điểm hệ 4 / điểm chữ (chuẩn tín chỉ Đại học)\nlet rank, grade, gpa4;\nif (score >= 8.5) {\n    rank = \"Giỏi\"; grade = \"A\"; gpa4 = 4.0;\n} else if (score >= 8.0) {\n    rank = \"Khá\"; grade = \"B+\"; gpa4 = 3.5;\n} else if (score >= 7.0) {\n    rank = \"Khá\"; grade = \"B\"; gpa4 = 3.0;\n} else if (score >= 6.5) {\n    rank = \"Trung bình\"; grade = \"C+\"; gpa4 = 2.5;\n} else if (score >= 5.5) {\n    rank = \"Trung bình\"; grade = \"C\"; gpa4 = 2.0;\n} else if (score >= 5.0) {\n    rank = \"Trung bình\"; grade = \"D+\"; gpa4 = 1.5;\n} else if (score >= 4.0) {\n    rank = \"Yếu\"; grade = \"D\"; gpa4 = 1.0;\n} else {\n    rank = \"Yếu\"; grade = \"F\"; gpa4 = 0.0;\n}\n\nmsg.payload = {\n    ok: 1,\n    msg: \"Thành công\",\n    author: \"Nguyễn Văn Mạnh - K235480106082 - 59KMT\",\n    score: score,\n    rank: rank,\n    grade: grade,\n    gpa4: gpa4\n};\nmsg.headers = {\n    \"Content-Type\": \"application/json; charset=utf-8\"\n};\nmsg.statusCode = 200;\nreturn msg;",
+        "name": "Validate & Rank + GPA4",
+        "func": "const scoreParam = msg.req.query.score;\n\nif (scoreParam === undefined || scoreParam === '') {\n    msg.statusCode = 400;\n    msg.payload = { ok: 0, msg: 'Thiếu tham số score', error: 'MISSING_SCORE' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n    return msg;\n}\n\nconst score = Number(scoreParam);\nif (isNaN(score)) {\n    msg.statusCode = 400;\n    msg.payload = { ok: 0, msg: 'Score phải là một số hợp lệ', error: 'INVALID_SCORE' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n    return msg;\n}\n\nif (score < 0) {\n    msg.statusCode = 400;\n    msg.payload = { ok: 0, msg: 'Score không được nhỏ hơn 0', error: 'SCORE_TOO_LOW' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n    return msg;\n}\n\nif (score > 10) {\n    msg.statusCode = 400;\n    msg.payload = { ok: 0, msg: 'Score không được lớn hơn 10', error: 'SCORE_TOO_HIGH' };\n    msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\n    return msg;\n}\n\nlet rank, grade, gpa4;\nif (score >= 8.5)      { rank = 'Giỏi';       grade = 'A';  gpa4 = 4.0; }\nelse if (score >= 8.0) { rank = 'Khá';        grade = 'B+'; gpa4 = 3.5; }\nelse if (score >= 7.0) { rank = 'Khá';        grade = 'B';  gpa4 = 3.0; }\nelse if (score >= 6.5) { rank = 'Trung bình'; grade = 'C+'; gpa4 = 2.5; }\nelse if (score >= 5.5) { rank = 'Trung bình'; grade = 'C';  gpa4 = 2.0; }\nelse if (score >= 5.0) { rank = 'Trung bình'; grade = 'D+'; gpa4 = 1.5; }\nelse if (score >= 4.0) { rank = 'Yếu';        grade = 'D';  gpa4 = 1.0; }\nelse                   { rank = 'Yếu';        grade = 'F';  gpa4 = 0.0; }\n\nmsg.statusCode = 200;\nmsg.headers = { 'Content-Type': 'application/json; charset=utf-8' };\nmsg.payload = {\n    ok: 1,\n    msg: 'Thành công',\n    author: 'Nguyễn Văn Mạnh - K235480106082 - 59KMT',\n    score: score,\n    rank: rank,\n    grade: grade,\n    gpa4: gpa4\n};\nreturn msg;",
         "outputs": 1,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 400,
-        "y": 260,
-        "wires": [
-            [
-                "http-response-rank"
-            ]
-        ]
+        "x": 430,
+        "y": 400,
+        "wires": [["http-response-rank"]]
     },
     {
         "id": "http-response-rank",
@@ -168,8 +217,8 @@
         "name": "HTTP Response Rank",
         "statusCode": "",
         "headers": {},
-        "x": 640,
-        "y": 260,
+        "x": 700,
+        "y": 400,
         "wires": []
     }
 ]

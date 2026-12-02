@@ -19,18 +19,30 @@ services:
       - phpmyadmin
 
   nodered:
-    image: nodered/node-red:latest
+    build:
+      context: ./nodered
+      dockerfile: Dockerfile
+    image: btl-nguyenvanmanh-nodered:latest
     container_name: btl-nguyenvanmanh-nodered
     ports:
       - "1880:1880"
     volumes:
       - nodered_data:/data
       - ./nodered/flows.json:/data/flows.json
+      - ./nodered/settings.js:/data/settings.js:ro
     networks:
       - btl-nguyenvanmanh-network
     restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
     environment:
       - TZ=${TZ:-Asia/Ho_Chi_Minh}
+      - MARIADB_HOST=mariadb
+      - MARIADB_PORT=3306
+      - MARIADB_DATABASE=web_lab
+      - MARIADB_USER=webuser
+      - MARIADB_PASSWORD=${MARIADB_PASSWORD}
 
   mariadb:
     image: mariadb:11

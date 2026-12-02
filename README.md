@@ -19,33 +19,36 @@
 
 1. [Tổng quan dự án và cấu trúc thư mục](#1-tổng-quan-dự-án-và-cấu-trúc-thư-mục)
 2. [Bài tập 1: Xây dựng hạ tầng máy chủ và triển khai đa tên miền (Multi-domain Hosting)](#2-bài-tập-1-xây-dựng-hạ-tầng-máy-chủ-và-triển-khai-đa-tên-miền-multi-domain-hosting)
-   - [2.1. Thiết lập môi trường hệ điều hành Linux (WSL2)](#21-thiết-lập-môi-trường-hệ-điều-hành-linux-wsl2)
+   - [2.1. Thiết lập môi trường hệ điều hành Linux (WSL2) & So sánh nền tảng ảo hóa](#21-thiết-lập-môi-trường-hệ-điều-hành-linux-wsl2--so-sánh-nền-tảng-ảo-hóa)
    - [2.2. Cài đặt Docker và Docker Compose](#22-cài-đặt-docker-và-docker-compose)
    - [2.3. Triển khai hệ thống Microservices với `docker-compose.yml`](#23-triển-khai-hệ-thống-microservices-với-docker-composeyml)
    - [2.4. Cấu hình Nginx Reverse Proxy & Virtual Host (02 website / 02 domain)](#24-cấu-hình-nginx-reverse-proxy--virtual-host-02-website--02-domain)
    - [2.5. Triển khai tên miền thật công khai ra Internet qua Cloudflare Tunnel](#25-triển-khai-tên-miền-thật-công-khai-ra-internet-qua-cloudflare-tunnel)
    - [2.6. Minh chứng kiểm thử vận hành thực tế Bài tập 1](#26-minh-chứng-kiểm-thử-vận-hành-thực-tế-bài-tập-1)
    - [2.7. Tổng kết và bài học kinh nghiệm (Bài tập 1)](#27-tổng-kết-và-bài-học-kinh-nghiệm-bài-tập-1)
-3. [Bài tập 2: Xây dựng và tích hợp dịch vụ RESTful API (Kế thừa hạ tầng Bài tập 1)](#3-bài-tập-2-xây-dựng-và-tích-hợp-dịch-vụ-restful-api-kế-thừa-hạ-tầng-bài-tập-1)
-   - [3.1. Kiến trúc tổng thể kế thừa hạ tầng Bài tập 1](#31-kiến-trúc-tổng-thể-kế-thừa-hạ-tầng-bài-tập-1)
-   - [3.2. Phát triển Backend RESTful API bằng Node-RED](#32-phát-triển-backend-restful-api-bằng-node-red)
-   - [3.3. Định tuyến API qua Nginx Reverse Proxy (Xử lý CORS & Mixed Content)](#33-định-tuyến-api-qua-nginx-reverse-proxy-xử-lý-cors--mixed-content)
-   - [3.4. Tích hợp Frontend HTML/JavaScript (`fetch` API)](#34-tích-hợp-frontend-htmljavascript-fetch-api)
-   - [3.5. Minh chứng kiểm thử vận hành thực tế Bài tập 2 qua tên miền thật](#35-minh-chứng-kiểm-thử-vận-hành-thực-tế-bài-tập-2-qua-tên-miền-thật)
+3. [Bài tập 2: Xây dựng hệ thống Full-Stack RESTful API kết nối trực tiếp MariaDB (Kế thừa hạ tầng Bài tập 1)](#3-bài-tập-2-xây-dựng-hệ-thống-full-stack-restful-api-kết-nối-trực-tiếp-mariadb-kế-thừa-hạ-tầng-bài-tập-1)
+   - [3.1. Kiến trúc Full-Stack tích hợp trọn vẹn 05 dịch vụ](#31-kiến-trúc-full-stack-tích-hợp-trọn-vẹn-05-dịch-vụ)
+   - [3.2. Kết nối bảo mật Node-RED ↔ MariaDB & Phát triển 04 RESTful API (CRUD + Thống kê + Xếp loại)](#32-kết-nối-bảo-mật-node-red--mariadb--phát-triển-04-restful-api-crud--thống-kê--xếp-loại)
+   - [3.3. Định tuyến API qua Nginx Reverse Proxy & Phân tích bảo mật ứng dụng Web](#33-định-tuyến-api-qua-nginx-reverse-proxy--phân-tích-bảo-mật-ứng-dụng-web)
+   - [3.4. Tích hợp Frontend HTML/JavaScript (`fetch` API — CRUD, Tìm kiếm, Lọc & Dashboard Thống kê)](#34-tích-hợp-frontend-htmljavascript-fetch-api--crud-tìm-kiếm-lọc--dashboard-thống-kê)
+   - [3.5. Minh chứng kiểm thử vận hành thực tế & Ma trận Kịch bản Kiểm thử (Test Cases)](#35-minh-chứng-kiểm-thử-vận-hành-thực-tế--ma-trận-kịch-bản-kiểm-thử-test-cases)
    - [3.6. Tổng kết và bài học kinh nghiệm (Bài tập 2)](#36-tổng-kết-và-bài-học-kinh-nghiệm-bài-tập-2)
-4. [Hướng dẫn triển khai và tái lập hệ thống](#4-hướng-dẫn-triển-khai-và-tái-lập-hệ-thống)
+4. [Hướng dẫn triển khai, tái lập hệ thống và hướng phát triển](#4-hướng-dẫn-triển-khai-tái-lập-hệ-thống-và-hướng-phát-triển)
 
 ---
 
 ## 1. Tổng quan dự án và cấu trúc thư mục
 
-Dự án thực hiện đầy đủ 02 bài tập của học phần **Lập trình Web**, trong đó Bài tập 2 kế thừa trực tiếp hạ tầng container, mạng nội bộ, Reverse Proxy Nginx và Cloudflare Tunnel của Bài tập 1. Toàn bộ tên dự án, thư mục làm việc, tên container và giao diện các website đều chứa đầy đủ thông tin định danh sinh viên **Nguyễn Văn Mạnh — MSSV: K235480106082 — Lớp: 59KMT**.
+Dự án hoàn thiện trọn vẹn 02 bài tập lớn học phần **Lập trình Web** theo kiến trúc **Full-Stack Microservices**: không chỉ khởi chạy độc lập 05 dịch vụ (`nginx`, `nodered`, `mariadb`, `phpmyadmin`, `cloudflared`), hệ thống còn **liên kết xuyên suốt cả 05 dịch vụ thành một vòng khép kín hoàn chỉnh** — giao diện Web công khai qua HTTPS (Cloudflare Tunnel) gọi 04 RESTful API qua Nginx Reverse Proxy tới Node-RED, và Node-RED truy vấn/ghi dữ liệu trực tiếp xuống cơ sở dữ liệu MariaDB (`web_lab.sinh_vien`) có thể quản trị đồng thời qua phpMyAdmin.
+
+Toàn bộ tên dự án, kho lưu trữ GitHub, thư mục làm việc, tên container/network/volume và giao diện các website đều chứa đầy đủ thông tin định danh sinh viên **Nguyễn Văn Mạnh — MSSV: K235480106082 — Lớp: 59KMT**.
 
 ```text
 BTL_Web_NguyenVanManh_K235480106082/
-├── README.md                                       # Báo cáo Bài tập lớn (Markdown)
-├── .gitignore                                      # Loại trừ .env và các file nhạy cảm
-├── images/                                         # Toàn bộ ảnh chụp màn hình minh chứng (Full-screen)
+├── README.md                                       # Báo cáo Bài tập lớn chi tiết (Markdown)
+├── BaoCao_BTL_LTW_NguyenVanManh_K235480106082.pdf  # Báo cáo PDF bản in (Trang bìa + Trang 1 + 10 ảnh)
+├── .gitignore                                      # Loại trừ .env và các tệp nhạy cảm
+├── images/                                         # Toàn bộ 10 ảnh chụp màn hình minh chứng Full-screen
 │   ├── 01_wsl_docker_version.png
 │   ├── 02_docker_compose_ps.png
 │   ├── 03_cloudflare_tunnel_status.png
@@ -57,18 +60,20 @@ BTL_Web_NguyenVanManh_K235480106082/
 │   ├── 09_bt2_frontend_students_rank.png
 │   └── 10_bt2_api_validation_error.png
 ├── BT01_NguyenVanManh_K235480106082/               # Hạ tầng Microservices Bài tập 1 (tích hợp chạy Bài 2)
-│   ├── docker-compose.yml                          # Điều phối 5 dịch vụ + tunnel
+│   ├── docker-compose.yml                          # Điều phối 5 nhóm dịch vụ + healthcheck + tunnel
 │   ├── .env.example                                # Mẫu biến môi trường (mật khẩu DB, Tunnel Token)
 │   ├── .gitignore
 │   ├── cloudflared/
 │   │   └── config.example.yml                      # Cấu hình ingress mẫu Cloudflare Tunnel
 │   ├── mariadb/
-│   │   └── init.sql                                # Khởi tạo bảng web_lab.sinh_vien
+│   │   └── init.sql                                # Khởi tạo schema & dữ liệu mẫu web_lab.sinh_vien
 │   ├── nginx/
 │   │   └── conf.d/
 │   │       └── default.conf                        # Virtual Host 2 website + Reverse Proxy API/PMA/Node-RED
 │   ├── nodered/
-│   │   └── flows.json                              # Flow Demo (BT1) + RESTful API Students & Rank (BT2)
+│   │   ├── Dockerfile                              # Custom Node-RED tích hợp driver mysql2
+│   │   ├── settings.js                             # Cấu hình Connection Pool MariaDB từ biến môi trường
+│   │   └── flows.json                              # Flow Demo (BT1) + 04 API CRUD & Rank (BT2)
 │   ├── website1/                                   # Website 1: Student Portal (web1.nguyenmanh05.id.vn)
 │   │   ├── index.html
 │   │   ├── style.css
@@ -77,64 +82,77 @@ BTL_Web_NguyenVanManh_K235480106082/
 │       ├── index.html
 │       ├── style.css
 │       └── script.js
-├── BT02_NguyenVanManh_K235480106082/               # Mã nguồn giao diện & cấu hình độc lập Bài tập 2
-│   ├── docker-compose.yml
-│   ├── .env.example
-│   ├── nginx/conf.d/default.conf
-│   ├── nodered/flows.json
-│   └── web/                                        # Frontend gọi RESTful API bằng JavaScript fetch
-│       ├── index.html
-│       ├── style.css
-│       └── script.js
-└── BaoCao_BTL_LTW_NguyenVanManh_K235480106082.pdf  # Báo cáo PDF bản in
+└── BT02_NguyenVanManh_K235480106082/               # Mã nguồn giao diện Full-Stack & cấu hình độc lập BT2
+    ├── docker-compose.yml
+    ├── .env.example
+    ├── nginx/conf.d/default.conf
+    ├── nodered/flows.json
+    └── web/                                        # Frontend Dashboard Thống kê + CRUD + Rank (fetch API)
+        ├── index.html
+        ├── style.css
+        └── script.js
 ```
 
 ---
 
 ## 2. Bài tập 1: Xây dựng hạ tầng máy chủ và triển khai đa tên miền (Multi-domain Hosting)
 
-### 2.1. Thiết lập môi trường hệ điều hành Linux (WSL2)
+### 2.1. Thiết lập môi trường hệ điều hành Linux (WSL2) & So sánh nền tảng ảo hóa
 
-Để khởi tạo môi trường ảo hóa Linux OS gọn nhẹ, ổn định và tích hợp tốt với Docker trên Windows 11, hệ thống sử dụng **WSL2 (Windows Subsystem for Linux 2)** cùng bản phân phối **Ubuntu Linux**.
+Trước khi lựa chọn nền tảng ảo hóa Linux OS trên máy chủ Windows 11, tiến hành đánh giá 04 giải pháp đề bài gợi ý:
+
+| Tiêu chí | WSL2 (Ubuntu 26.04 LTS) | VirtualBox | VMware Workstation | Hyper-V VM |
+|---|---|---|---|---|
+| **Kiến trúc ảo hóa** | Lightweight Hyper-V VM + nhân Linux thật (`6.18-WSL2`) | Type-2 Hypervisor | Type-2 Hypervisor | Type-1 Hypervisor |
+| **Tài nguyên RAM / Ổ đĩa** | Tự co giãn động (~0.5–1.5 GB RAM) | Cố định RAM (2–4 GB+) & đĩa 20 GB+ | Cố định RAM (2–4 GB+) & đĩa 20 GB+ | Cấp phát tĩnh/động, cần cấu hình vSwitch |
+| **Tích hợp Docker Desktop** | Tích hợp gốc (native WSL2 backend) | Phải cài Docker thủ công trong VM | Phải cài Docker thủ công trong VM | Cần cấu hình mạng NAT/Bridge riêng |
+| **Tốc độ khởi động** | ~2 giây | 30–60 giây | 25–45 giây | 20–40 giây |
+
+Từ phân tích trên, lựa chọn **WSL2 kết hợp bản phân phối Ubuntu 26.04.1 LTS** là tối ưu nhất về hiệu năng, tốc độ khởi động và khả năng tích hợp trực tiếp với Docker Engine.
 
 **Các bước thiết lập:**
-1. Kích hoạt tính năng Virtual Machine Platform và Windows Subsystem for Linux trên Windows 11.
-2. Cài đặt WSL2 với Ubuntu làm bản phân phối mặc định:
+1. Kích hoạt tính năng *Virtual Machine Platform* và *Windows Subsystem for Linux* trên Windows 11.
+2. Cài đặt WSL2 với Ubuntu:
    ```powershell
    wsl --install -d Ubuntu
    wsl --set-default-version 2
    ```
-3. Kiểm tra trạng thái bản phân phối và phiên bản Linux kernel:
+3. Kiểm tra danh sách bản phân phối và phiên bản Linux kernel thực tế:
    ```powershell
    wsl -l -v
-   wsl uname -a
+   wsl -d Ubuntu -u root -- uname -a
+   wsl -d Ubuntu -u root -- lsb_release -a
    ```
 
 ### 2.2. Cài đặt Docker và Docker Compose
 
-1. Cài đặt **Docker Desktop** với backend **WSL2**, bật tích hợp WSL Integration cho bản phân phối Ubuntu.
-2. Kiểm tra phiên bản Docker Engine và Docker Compose plugin hoạt động ổn định:
+1. Cài đặt **Docker Desktop** với backend **WSL2**, kích hoạt tích hợp WSL Integration.
+2. Kiểm tra phiên bản hoạt động thực tế (**Docker Engine 29.8.0**, **Docker Compose v5.5.1**):
    ```bash
    docker --version
    docker compose version
    ```
 
 ![Kiểm tra môi trường WSL2, Docker Engine và Docker Compose](images/01_wsl_docker_version.png)
-*Hình 1.1: Minh chứng thiết lập môi trường WSL2 Ubuntu và cài đặt Docker Engine / Docker Compose thành công.*
+*Hình 1.1: Minh chứng thiết lập môi trường WSL2 Ubuntu 26.04.1 LTS và cài đặt Docker Engine 29.8.0 / Docker Compose v5.5.1 thành công.*
 
 ---
 
 ### 2.3. Triển khai hệ thống Microservices với `docker-compose.yml`
 
-Toàn bộ 05 nhóm dịch vụ cốt lõi được định nghĩa trong tệp `BT01_NguyenVanManh_K235480106082/docker-compose.yml` dưới tên dự án `btl-web-nguyenvanmanh-k235480106082`, giao tiếp nội bộ qua bridge network `btl-nguyenvanmanh-network` và lưu trữ bền vững bằng Named Volumes.
+Toàn bộ 05 nhóm dịch vụ cốt lõi được định nghĩa trong tệp `BT01_NguyenVanManh_K235480106082/docker-compose.yml` dưới tên dự án `btl-web-nguyenvanmanh-k235480106082`:
 
-| STT | Dịch vụ | Image | Container Name | Vai trò | Cổng (Port) |
+- **Mạng cô lập (Bridge Network & Internal DNS):** Tất cả container tham gia mạng riêng `btl-nguyenvanmanh-network`. Docker Embedded DNS tự động phân giải tên dịch vụ (`mariadb`, `nodered`, `phpmyadmin`, `nginx`) thành địa chỉ IP nội bộ, loại bỏ hoàn toàn sự phụ thuộc vào IP tĩnh.
+- **Lưu trữ bền vững (Named Volumes):** Dữ liệu MariaDB (`btl-nguyenvanmanh-mariadb-data`) và cấu hình Node-RED (`btl-nguyenvanmanh-nodered-data`) được bảo toàn ngay cả khi khởi động lại hoặc tái tạo container.
+- **Kiểm tra sức khỏe (Healthcheck & `depends_on`):** MariaDB sử dụng `healthcheck.sh --connect --innodb_initialized`; Node-RED chỉ khởi chạy sau khi MariaDB đạt trạng thái `healthy` để đảm bảo pool kết nối CSDL sẵn sàng.
+
+| STT | Dịch vụ | Image / Build | Container Name | Vai trò | Cổng (Port) |
 |---|---|---|---|---|---|
-| 1 | `nginx` | `nginx:alpine` | `btl-nguyenvanmanh-nginx` | Reverse Proxy, Virtual Host 2 website & định tuyến `/api/` | `80:80` |
-| 2 | `nodered` | `nodered/node-red:latest` | `btl-nguyenvanmanh-nodered` | Flow Engine & Backend RESTful API | `1880:1880` |
-| 3 | `mariadb` | `mariadb:11` | `btl-nguyenvanmanh-mariadb` | Hệ quản trị CSDL `web_lab` | Nội bộ (`3306`, không expose) |
+| 1 | `nginx` | `nginx:alpine` | `btl-nguyenvanmanh-nginx` | Reverse Proxy, Virtual Host 2 website & định tuyến `/api/`, `/bt2/`, `/pma/` | `80:80` |
+| 2 | `nodered` | Custom `Dockerfile` (`nodered/node-red` + `mysql2`) | `btl-nguyenvanmanh-nodered` | Flow Engine & Backend Full-Stack RESTful API kết nối MariaDB | `1880:1880` |
+| 3 | `mariadb` | `mariadb:11` | `btl-nguyenvanmanh-mariadb` | CSDL quan hệ `web_lab` (bảng `sinh_vien` UTF-8) | Nội bộ (`3306`, không expose) |
 | 4 | `phpmyadmin` | `phpmyadmin/phpmyadmin:latest` | `btl-nguyenvanmanh-phpmyadmin` | Giao diện web quản trị MariaDB | Nội bộ (`80`, qua Nginx proxy) |
-| 5 | `cloudflared` | `cloudflare/cloudflared:latest` | `btl-nguyenvanmanh-cloudflared` (+ `web2`) | Tạo kết nối Cloudflare Tunnel ra Internet | Outbound QUIC (không cần mở port router) |
+| 5 | `cloudflared` | `cloudflare/cloudflared:latest` | `btl-nguyenvanmanh-cloudflared` (+ `web2`) | Thiết lập Cloudflare Tunnel đưa tên miền thật ra Internet | Outbound QUIC (không cần mở port router) |
 
 **Đoạn mã cấu hình tiêu biểu — `BT01_NguyenVanManh_K235480106082/docker-compose.yml`:**
 
@@ -160,27 +178,45 @@ services:
       - phpmyadmin
 
   nodered:
-    image: nodered/node-red:latest
+    build:
+      context: ./nodered
+      dockerfile: Dockerfile
+    image: btl-nguyenvanmanh-nodered:latest
     container_name: btl-nguyenvanmanh-nodered
     ports:
       - "1880:1880"
     volumes:
       - nodered_data:/data
       - ./nodered/flows.json:/data/flows.json
+      - ./nodered/settings.js:/data/settings.js:ro
     networks:
       - btl-nguyenvanmanh-network
     restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
     environment:
       - TZ=${TZ:-Asia/Ho_Chi_Minh}
+      - MARIADB_HOST=mariadb
+      - MARIADB_PORT=3306
+      - MARIADB_DATABASE=web_lab
+      - MARIADB_USER=webuser
+      - MARIADB_PASSWORD=${MARIADB_PASSWORD}
 
   mariadb:
     image: mariadb:11
     container_name: btl-nguyenvanmanh-mariadb
     volumes:
       - mariadb_data:/var/lib/mysql
+      - ./mariadb/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     networks:
       - btl-nguyenvanmanh-network
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
     environment:
       - MARIADB_DATABASE=web_lab
       - MARIADB_USER=webuser
@@ -240,15 +276,15 @@ volumes:
     name: btl-nguyenvanmanh-nodered-data
 ```
 
-**Khởi chạy toàn bộ stack (bao gồm Cloudflare Tunnel):**
+**Khởi chạy toàn bộ stack (bao gồm build Node-RED + Cloudflare Tunnel):**
 ```bash
 cd BT01_NguyenVanManh_K235480106082
-docker compose --profile tunnel up -d
+docker compose --profile tunnel up -d --build
 docker compose --profile tunnel ps
 ```
 
 ![Trạng thái các container Docker Compose đang hoạt động](images/02_docker_compose_ps.png)
-*Hình 1.2: Kết quả lệnh `docker compose --profile tunnel ps` xác nhận toàn bộ các dịch vụ mang định danh sinh viên đang hoạt động ổn định.*
+*Hình 1.2: Kết quả lệnh `docker compose --profile tunnel ps` và `nginx -t` xác nhận toàn bộ các dịch vụ mang định danh sinh viên đang hoạt động ổn định.*
 
 ---
 
@@ -256,13 +292,13 @@ docker compose --profile tunnel ps
 
 Nginx sử dụng kỹ thuật **Name-based Virtual Hosting** đọc HTTP `Host` header để phân luồng độc lập yêu cầu tới từng thư mục website hoặc dịch vụ nội bộ:
 
-- **`web1.nguyenmanh05.id.vn`** → Phục vụ Website 1 (**Student Portal**, thư mục `/var/www/website1`), đồng thời định tuyến `/bt2/` và `/api/` phục vụ Bài tập 2 kế thừa.
-- **`web2.nguyenmanh05.id.vn`** → Phục vụ Website 2 (**Technology Hub**, thư mục `/var/www/website2`).
-- **`api.nguyenmanh05.id.vn`** → Subdomain chuyên biệt cho giao diện & API Bài tập 2 (`/var/www/bt2` + `/api/`).
-- **`phpmyadmin.local` / `pma.nguyenmanh05.id.vn`** → Reverse proxy tới `http://phpmyadmin:80`.
-- **`nodered.local` / `nodered.nguyenmanh05.id.vn`** → Reverse proxy tới `http://nodered:1880` có hỗ trợ nâng cấp WebSocket (`Upgrade`, `Connection "upgrade"`).
+- **`web1.nguyenmanh05.id.vn`** → Phục vụ Website 1 (**Student Portal**, `/var/www/website1`), đồng thời định tuyến `/bt2/` và `/api/` phục vụ Bài tập 2 kế thừa.
+- **`web2.nguyenmanh05.id.vn`** → Phục vụ Website 2 (**Technology Hub**, `/var/www/website2`).
+- **`api.nguyenmanh05.id.vn`** → Subdomain chuyên biệt sẵn sàng cho giao diện & API Bài tập 2 (`/var/www/bt2` + `/api/`).
+- **`phpmyadmin.local` / `localhost/pma/`** → Reverse proxy tới `http://phpmyadmin:80`.
+- **`nodered.local` / `nodered.nguyenmanh05.id.vn`** → Reverse proxy tới `http://nodered:1880` hỗ trợ nâng cấp WebSocket (`Upgrade`, `Connection "upgrade"`).
 
-Cả 02 website đều hiển thị rõ thông tin cá nhân sinh viên thực hiện (**Nguyễn Văn Mạnh — MSSV: K235480106082 — Lớp: 59KMT — Học phần: Lập trình Web — Giảng viên: Đỗ Duy Cốp**) ngay vùng đầu trang (Hero) và cuối trang (Footer).
+Cả 02 website đều hiển thị nổi bật thông tin cá nhân sinh viên thực hiện (**Nguyễn Văn Mạnh — MSSV: K235480106082 — Lớp: 59KMT — Học phần: Lập trình Web — Giảng viên: Đỗ Duy Cốp**) ngay vùng đầu trang (Hero) và cuối trang (Footer).
 
 **Đoạn mã cấu hình tiêu biểu — `BT01_NguyenVanManh_K235480106082/nginx/conf.d/default.conf`:**
 
@@ -318,43 +354,37 @@ server {
 }
 ```
 
-Kiểm tra cú pháp cấu hình Nginx trước khi nạp lại:
-```bash
-docker compose exec nginx nginx -t
-```
-
 ---
 
 ### 2.5. Triển khai tên miền thật công khai ra Internet qua Cloudflare Tunnel
 
-Hệ thống sử dụng tên miền thật **`nguyenmanh05.id.vn`** được quản lý DNS trực tiếp trên **Cloudflare**. Do máy chủ chạy trên máy cá nhân sau NAT/router gia đình, giải pháp **Cloudflare Tunnel (`cloudflared`)** được áp dụng để công khai dịch vụ an toàn mà không cần mở port (Port Forwarding) hay lộ IP WAN:
+Hệ thống sử dụng tên miền thật **`nguyenmanh05.id.vn`** quản lý DNS trên **Cloudflare**. Do máy chủ chạy trên máy cá nhân sau NAT/router gia đình, giải pháp **Cloudflare Tunnel (`cloudflared`)** được triển khai để công khai dịch vụ an toàn không cần Port Forwarding hay lộ IP WAN:
 
-1. Trên **Cloudflare Zero Trust Dashboard → Networks → Tunnels**, khởi tạo Tunnel và cấu hình các **Public Hostname**:
-   - `web1.nguyenmanh05.id.vn` → Service `http://nginx:80`
-   - `web2.nguyenmanh05.id.vn` → Service `http://nginx:80`
-   - (Tùy chọn bổ sung) `api.nguyenmanh05.id.vn` → Service `http://nginx:80`
-2. Lưu Tunnel Token vào tệp `.env` (đã loại trừ trong `.gitignore`, không đưa lên GitHub).
-3. Container `cloudflared` chủ động thiết lập kết nối mã hóa QUIC/TLS ra Cloudflare Edge, tự động cấp chứng chỉ HTTPS (SSL/TLS) cho toàn bộ tên miền phụ.
+1. Trên **Cloudflare Zero Trust Dashboard → Networking → Tunnels**, khởi tạo 02 Tunnel (`web1`, `web2`) và cấu hình Public Hostname:
+   - `web1.nguyenmanh05.id.vn` → `http://nginx:80`
+   - `web2.nguyenmanh05.id.vn` → `http://nginx:80`
+2. Lưu Tunnel Token vào tệp `.env` (loại trừ trong `.gitignore`, tuyệt đối không đưa lên GitHub).
+3. Container `cloudflared` chủ động thiết lập kết nối mã hóa QUIC/TLS ra Cloudflare Edge, tự động cấp chứng chỉ SSL/TLS (HTTPS) hợp lệ cho toàn bộ tên miền phụ.
 
 ```text
 Người dùng (Internet HTTPS)
-        │
+        │  TLS 1.3 (Chứng chỉ Cloudflare tự động)
         ▼
-Cloudflare Edge (DNS + SSL/TLS tự động)
-        │  Encrypted Tunnel (QUIC)
+Cloudflare Edge (DNS + DDoS Protection + SSL Termination)
+        │  Encrypted Outbound Tunnel (QUIC)
         ▼
-Container cloudflared (Docker Network)
+Container cloudflared (Docker Bridge Network)
         │  HTTP nội bộ
         ▼
 Container nginx:80 (Virtual Host theo Host header)
    ├── web1.nguyenmanh05.id.vn       → /var/www/website1 (Student Portal)
    ├── web2.nguyenmanh05.id.vn       → /var/www/website2 (Technology Hub)
-   ├── web1.nguyenmanh05.id.vn/bt2/  → /var/www/bt2 (Frontend API Bài tập 2)
-   └── web1.nguyenmanh05.id.vn/api/  → http://nodered:1880 (RESTful API Bài tập 2)
+   ├── web1.nguyenmanh05.id.vn/bt2/  → /var/www/bt2 (Full-Stack Frontend BT2)
+   └── web1.nguyenmanh05.id.vn/api/  → http://nodered:1880 ↔ MariaDB:3306 (web_lab)
 ```
 
 ![Trạng thái Cloudflare Tunnel Healthy trên Dashboard](images/03_cloudflare_tunnel_status.png)
-*Hình 1.3: Bảng điều khiển Cloudflare Zero Trust xác nhận Tunnel hoạt động (Healthy) và định tuyến các tên miền phụ thật tới `http://nginx:80`.*
+*Hình 1.3: Bảng điều khiển Cloudflare xác nhận cả 2 Tunnel `web1` và `web2` hoạt động (`Healthy`, 1 replica active) định tuyến tới `http://nginx:80`.*
 
 ---
 
@@ -370,10 +400,10 @@ Container nginx:80 (Virtual Host theo Host header)
 ![Website 2 chạy thực tế trên domain web2.nguyenmanh05.id.vn](images/05_web2_domain_browser.png)
 *Hình 1.5: Minh chứng Website 2 (`https://web2.nguyenmanh05.id.vn`) hoạt động độc lập trên trình duyệt qua tên miền phụ thứ hai.*
 
-3. **Kiểm thử dịch vụ MariaDB & phpMyAdmin**: Đăng nhập phpMyAdmin kết nối thành công tới container `mariadb` và cơ sở dữ liệu `web_lab`:
+3. **Kiểm thử dịch vụ MariaDB & phpMyAdmin**: Đăng nhập phpMyAdmin kết nối thành công tới container `mariadb`, cơ sở dữ liệu `web_lab` và bảng `sinh_vien` (UTF-8 `utf8mb4_unicode_ci`):
 
 ![phpMyAdmin kết nối thành công cơ sở dữ liệu MariaDB](images/06_phpmyadmin_mariadb.png)
-*Hình 1.6: Minh chứng phpMyAdmin quản lý thành công cơ sở dữ liệu `web_lab` trên MariaDB.*
+*Hình 1.6: Minh chứng phpMyAdmin quản lý thành công bảng `web_lab.sinh_vien` trên MariaDB với đầy đủ dữ liệu tiếng Việt UTF-8.*
 
 ---
 
@@ -384,151 +414,124 @@ Container nginx:80 (Virtual Host theo Host header)
 | STT | Lỗi kỹ thuật gặp phải | Nguyên nhân gốc rễ | Phương pháp khắc phục |
 |---|---|---|---|
 | 1 | Container `mariadb` liên tục restart (`Restarting`) ngay khi khởi động | Thiếu tệp `.env` hoặc chưa khai báo `MARIADB_ROOT_PASSWORD` khiến entrypoint của MariaDB từ chối khởi tạo DB. | Tạo `.env` từ `.env.example`, gán mật khẩu mạnh và khởi chạy lại bằng `docker compose up -d --force-recreate mariadb`. |
-| 2 | `phpMyAdmin` báo lỗi *Connection refused* khi nối tới `localhost:3306` | Bên trong container, `localhost` trỏ về chính container phpMyAdmin chứ không phải container MariaDB. | Cấu hình biến môi trường `PMA_HOST=mariadb` (tên service trong cùng Docker bridge network `btl-nguyenvanmanh-network`) để tận dụng DNS nội bộ của Docker. |
-| 3 | Truy cập 2 domain khác nhau nhưng đều trả về nội dung Website 1 | Thiếu block `server_name` khớp đúng tên miền phụ thật (chỉ cấu hình `student.local`) nên Nginx rơi về `default_server`. | Bổ sung tường minh các block `server_name web1.nguyenmanh05.id.vn;` và `server_name web2.nguyenmanh05.id.vn;`, kiểm tra bằng `nginx -t` và test qua `curl -H "Host: ..." http://localhost`. |
-| 4 | Nginx không thể bind cổng `80` trên máy Windows | Một dịch vụ hệ thống (IIS / World Wide Web Publishing Service) đang chiếm cổng 80. | Kiểm tra bằng `netstat -ano \| findstr :80`, dừng dịch vụ chiếm cổng và khởi động lại container Nginx. |
-| 5 | Nguy cơ lộ mật khẩu DB và Cloudflare Tunnel Token khi push lên GitHub Public | Nếu ghi trực tiếp mật khẩu/token vào `docker-compose.yml` sẽ bị công khai trên repository. | Tách toàn bộ thông tin nhạy cảm ra file `.env`, khai báo `.env` trong `.gitignore` và chỉ commit `.env.example` chứa placeholder. |
+| 2 | `phpMyAdmin` báo lỗi *Connection refused* khi nối tới `localhost:3306` | Bên trong container, `localhost` trỏ về chính container phpMyAdmin chứ không phải container MariaDB. | Cấu hình `PMA_HOST=mariadb` (tên service trong cùng Docker bridge network `btl-nguyenvanmanh-network`) để dùng DNS nội bộ của Docker. |
+| 3 | Lỗi font tiếng Việt bị mã hóa sai khi nạp SQL từ PowerShell trên Windows | PowerShell mặc định pipe văn bản không đúng bảng mã UTF-8 khi chuyển hướng `Get-Content` vào container. | Mount trực tiếp `./mariadb/init.sql:/docker-entrypoint-initdb.d/init.sql:ro` và chạy `mariadb --default-character-set=utf8mb4` với lệnh `SOURCE` bên trong container. |
+| 4 | Truy cập 2 domain khác nhau nhưng đều trả về nội dung Website 1 | Thiếu block `server_name` khớp đúng tên miền phụ thật (chỉ cấu hình `.local`) nên Nginx rơi về `default_server`. | Bổ sung tường minh `server_name web1.nguyenmanh05.id.vn;` và `server_name web2.nguyenmanh05.id.vn;`, kiểm tra bằng `nginx -t` và `curl -H "Host: ..."`. |
+| 5 | Nguy cơ lộ mật khẩu DB và Cloudflare Tunnel Token khi push lên GitHub Public | Nếu ghi trực tiếp mật khẩu/token vào `docker-compose.yml` sẽ bị công khai trên repository. | Tách toàn bộ bí mật ra file `.env`, đưa `.env` vào `.gitignore` và chỉ commit `.env.example` chứa placeholder. |
 
 #### Kiến thức rút ra
-- Hiểu rõ cơ chế điều phối đa container bằng **Docker Compose**: cô lập mạng bằng bridge network, phân giải tên dịch vụ nội bộ, duy trì dữ liệu bền vững với Named Volumes và nguyên tắc bảo mật hạn chế mở port không cần thiết (không expose MariaDB 3306 ra host).
-- Nắm vững cách hoạt động của **Nginx Name-based Virtual Host** (dựa trên HTTP `Host` header) và vai trò của **Reverse Proxy**.
+- Hiểu rõ cơ chế điều phối đa container bằng **Docker Compose**: cô lập mạng bằng bridge network, phân giải tên dịch vụ nội bộ, healthcheck phụ thuộc thứ tự khởi động, duy trì dữ liệu bền vững bằng Named Volumes và hạn chế mở port không cần thiết (không expose MariaDB 3306 ra host).
+- Nắm vững cách hoạt động của **Nginx Name-based Virtual Host** (dựa trên HTTP `Host` header) và **Reverse Proxy**.
 - Hiểu cách vận hành **Cloudflare Tunnel** để đưa hệ thống máy chủ nội bộ ra Internet với HTTPS hoàn chỉnh mà không phụ thuộc IP tĩnh hay cấu hình NAT trên router.
 
 ---
 
-## 3. Bài tập 2: Xây dựng và tích hợp dịch vụ RESTful API (Kế thừa hạ tầng Bài tập 1)
+## 3. Bài tập 2: Xây dựng hệ thống Full-Stack RESTful API kết nối trực tiếp MariaDB (Kế thừa hạ tầng Bài tập 1)
 
-### 3.1. Kiến trúc tổng thể kế thừa hạ tầng Bài tập 1
+### 3.1. Kiến trúc Full-Stack tích hợp trọn vẹn 05 dịch vụ
 
-Bài tập 2 kế thừa hoàn toàn cụm container **Nginx + Node-RED + Cloudflare Tunnel** đã triển khai ở Bài tập 1:
-- **Node-RED (`btl-nguyenvanmanh-nodered:1880`)** đóng vai trò Backend API Server xử lý logic bằng các node `http in` → `function` → `http response`.
-- **Nginx (`btl-nguyenvanmanh-nginx:80`)** đóng vai trò Reverse Proxy: phục vụ giao diện Web Frontend (`/bt2/` trên `web1.nguyenmanh05.id.vn` hoặc `/` trên `api.nguyenmanh05.id.vn`) và chuyển tiếp mọi yêu cầu bắt đầu bằng `/api/` sang `http://nodered:1880`.
-- **Trình duyệt (Frontend JS)** gọi API bằng `fetch('/api/...')` trên **cùng origin HTTPS** (`https://web1.nguyenmanh05.id.vn`), hoàn toàn không gặp lỗi **CORS** hay **Mixed Content**.
+Thay vì chỉ trả dữ liệu tĩnh (hardcoded), Bài tập 2 được mở rộng thành **kiến trúc Full-Stack thực tế kế thừa toàn bộ hạ tầng Bài tập 1**, kết nối xuyên suốt cả 05 dịch vụ:
 
 ```text
 Trình duyệt người dùng (HTTPS: https://web1.nguyenmanh05.id.vn/bt2/)
-        │
-        │  fetch("/api/students") & fetch("/api/rank?score=8.5")
+        │  fetch("/api/students") | POST | DELETE | fetch("/api/rank?score=X")
         ▼
 Cloudflare Tunnel (HTTPS → HTTP)
         │
         ▼
 Nginx Reverse Proxy (:80)
-   ├── location /bt2/  ──►  Static Frontend (index.html, style.css, script.js)
+   ├── location /bt2/  ──►  Static Frontend (Dashboard Thống kê + CRUD + Xếp loại)
    └── location /api/  ──►  proxy_pass http://nodered:1880
                                       │
                                       ▼
-                            Node-RED Flow Engine (:1880)
-                            [http in] → [function] → [http response (JSON)]
+                            Node-RED Custom Container (:1880)
+                            [http in] → [function (mysql2 pool)] → [http response (JSON)]
+                                      │  Parameterized SQL (TCP :3306 nội bộ)
+                                      ▼
+                            MariaDB 11 (web_lab.sinh_vien) ◄── Quản trị qua phpMyAdmin
 ```
 
 ---
 
-### 3.2. Phát triển Backend RESTful API bằng Node-RED
+### 3.2. Kết nối bảo mật Node-RED ↔ MariaDB & Phát triển 04 RESTful API (CRUD + Thống kê + Xếp loại)
 
-Trong tab **`BT2 - API Students & Rank`** của tệp `nodered/flows.json`, xây dựng 02 RESTful API hoàn chỉnh:
+#### 1. Tích hợp driver `mysql2` và Connection Pool bảo mật (không hardcode mật khẩu)
+- File `BT01_NguyenVanManh_K235480106082/nodered/Dockerfile` xây dựng image Node-RED tích hợp sẵn thư viện `mysql2`:
+  ```dockerfile
+  FROM nodered/node-red:latest
+  RUN npm install --no-audit --no-fund mysql2
+  ENV NODE_PATH=/usr/src/node-red/node_modules
+  ```
+- File `BT01_NguyenVanManh_K235480106082/nodered/settings.js` khởi tạo `mysql.createPool(...)` đọc thông số trực tiếp từ biến môi trường `.env` (`MARIADB_HOST`, `MARIADB_USER`, `MARIADB_PASSWORD`, `MARIADB_DATABASE`) và đưa vào `functionGlobalContext.dbPool`. Nhờ đó tệp `flows.json` trên GitHub **hoàn toàn không chứa bất kỳ mật khẩu CSDL nào**.
 
-#### API 1 — `GET /api/students`
-- **Endpoint thực tế:** `https://web1.nguyenmanh05.id.vn/api/students`
-- **Chức năng:** Trả về danh sách sinh viên dạng JSON chuẩn UTF-8 kèm thông tin định danh tác giả.
-- **Định dạng JSON phản hồi (HTTP 200):**
+#### 2. Đặc tả 04 RESTful API trong tab `BT2 - RESTful API CRUD (MariaDB)`
+
+| STT | Method & Endpoint | Chức năng & Thuật toán xử lý | Mã HTTP phản hồi |
+|---|---|---|---|
+| 1 | `GET /api/students?q=&rank=` | Truy vấn trực tiếp bảng `web_lab.sinh_vien` trên MariaDB (hỗ trợ tìm kiếm theo tên/MSSV/lớp và lọc theo xếp loại); tự động tính **Thống kê lớp học thời gian thực** (tổng SV, điểm trung bình, điểm cao nhất/thấp nhất, phân bố Giỏi/Khá/TB/Yếu) và quy đổi điểm chữ + hệ 4 cho từng sinh viên. | `200 OK`, `500 DB_ERROR` |
+| 2 | `POST /api/students` | Validate đầu vào (`mssv`, `name`, `class`, `score ∈ [0, 10]`), tự động tính xếp loại và thực thi `INSERT INTO sinh_vien (...) VALUES (?, ?, ?, ?, ?)` bằng **Parameterized Query** chống SQL Injection; xử lý trùng MSSV (`ER_DUP_ENTRY`). | `201 Created`, `400 Bad Request`, `409 Conflict` |
+| 3 | `DELETE /api/students/:id` | Validate `id` nguyên dương, xóa trực tiếp bản ghi trong MariaDB bằng `DELETE FROM sinh_vien WHERE id = ?`. | `200 OK`, `400 Bad Request`, `404 Not Found` |
+| 4 | `GET /api/rank?score=X` | Thuật toán xếp loại học lực & quy đổi điểm tín chỉ Đại học (Hệ 10 → Điểm chữ `A/B+/B/C+/C/D+/D/F` → Hệ 4 `4.0..0.0`) kèm 04 lớp kiểm tra đầu vào. | `200 OK`, `400 Bad Request` |
+
+#### 3. Định dạng JSON phản hồi tiêu biểu (`GET /api/students` từ MariaDB)
 ```json
 {
   "ok": 1,
-  "msg": "Thành công",
+  "msg": "Thành công (Dữ liệu trực tiếp từ MariaDB)",
+  "source": "MariaDB (web_lab.sinh_vien)",
   "author": "Nguyễn Văn Mạnh - K235480106082 - 59KMT",
+  "stats": {
+    "total": 4,
+    "filtered": 4,
+    "avgScore": 7.88,
+    "maxScore": 9,
+    "minScore": 6.5,
+    "distribution": { "Giỏi": 2, "Khá": 1, "Trung bình": 1, "Yếu": 0 }
+  },
   "students": [
-    { "id": 1, "name": "Nguyễn Văn Mạnh", "class": "59KMT", "score": 9.0 },
-    { "id": 2, "name": "Nguyễn Văn An", "class": "K59 KMT.K01", "score": 8.5 },
-    { "id": 3, "name": "Trần Thị Bình", "class": "K59 KMT.K01", "score": 7.5 },
-    { "id": 4, "name": "David", "class": "K59 KMT.K02", "score": 6.5 }
+    { "id": 1, "mssv": "K235480106082", "name": "Nguyễn Văn Mạnh", "class": "59KMT", "score": 9, "rank": "Giỏi", "grade": "A", "gpa4": 4 }
   ]
 }
 ```
 
-#### API 2 — `GET /api/rank?score=X` (Thuật toán xếp loại & quy đổi điểm hệ 4 tự thiết kế)
-- **Endpoint thực tế:** `https://web1.nguyenmanh05.id.vn/api/rank?score=8.5`
-- **Thuật toán xếp loại học lực & quy đổi thang điểm tín chỉ Đại học (hệ 10 → điểm chữ → hệ 4):**
-  - `score ≥ 8.5` → **Giỏi** (`A`, GPA `4.0`)
-  - `8.0 ≤ score < 8.5` → **Khá** (`B+`, GPA `3.5`)
-  - `7.0 ≤ score < 8.0` → **Khá** (`B`, GPA `3.0`)
-  - `6.5 ≤ score < 7.0` → **Trung bình** (`C+`, GPA `2.5`)
-  - `5.5 ≤ score < 6.5` → **Trung bình** (`C`, GPA `2.0`)
-  - `5.0 ≤ score < 5.5` → **Trung bình** (`D+`, GPA `1.5`)
-  - `4.0 ≤ score < 5.0` → **Yếu** (`D`, GPA `1.0`)
-  - `0 ≤ score < 4.0` → **Yếu** (`F`, GPA `0.0`)
-- **Kiểm tra hợp lệ đầu vào (Validation — HTTP 400):**
-  - Thiếu tham số `score` → `MISSING_SCORE`
-  - Không phải số hợp lệ (ví dụ `abc`, `8a`) → `INVALID_SCORE`
-  - `score < 0` → `SCORE_TOO_LOW`
-  - `score > 10` → `SCORE_TOO_HIGH`
-
-**Đoạn mã xử lý trong node `function` (`Validate & Rank Score`):**
+#### 4. Đoạn mã xử lý tiêu biểu trong Node-RED (`POST /api/students` chống SQL Injection & `GET /api/rank`)
 
 ```javascript
-const scoreParam = msg.req.query.score;
-
-if (scoreParam === undefined || scoreParam === '') {
-    msg.statusCode = 400;
-    msg.payload = { ok: 0, msg: "Thiếu tham số score", error: "MISSING_SCORE" };
-    msg.headers = { "Content-Type": "application/json; charset=utf-8" };
-    return msg;
-}
-
-const score = Number(scoreParam);
-if (isNaN(score)) {
-    msg.statusCode = 400;
-    msg.payload = { ok: 0, msg: "Score phải là một số hợp lệ", error: "INVALID_SCORE" };
-    msg.headers = { "Content-Type": "application/json; charset=utf-8" };
-    return msg;
-}
-
-if (score < 0) {
-    msg.statusCode = 400;
-    msg.payload = { ok: 0, msg: "Score không được nhỏ hơn 0", error: "SCORE_TOO_LOW" };
-    msg.headers = { "Content-Type": "application/json; charset=utf-8" };
-    return msg;
-}
-
-if (score > 10) {
-    msg.statusCode = 400;
-    msg.payload = { ok: 0, msg: "Score không được lớn hơn 10", error: "SCORE_TOO_HIGH" };
-    msg.headers = { "Content-Type": "application/json; charset=utf-8" };
-    return msg;
-}
-
-let rank, grade, gpa4;
-if (score >= 8.5)      { rank = "Giỏi";       grade = "A";  gpa4 = 4.0; }
-else if (score >= 8.0) { rank = "Khá";        grade = "B+"; gpa4 = 3.5; }
-else if (score >= 7.0) { rank = "Khá";        grade = "B";  gpa4 = 3.0; }
-else if (score >= 6.5) { rank = "Trung bình"; grade = "C+"; gpa4 = 2.5; }
-else if (score >= 5.5) { rank = "Trung bình"; grade = "C";  gpa4 = 2.0; }
-else if (score >= 5.0) { rank = "Trung bình"; grade = "D+"; gpa4 = 1.5; }
-else if (score >= 4.0) { rank = "Yếu";        grade = "D";  gpa4 = 1.0; }
-else                   { rank = "Yếu";        grade = "F";  gpa4 = 0.0; }
-
-msg.statusCode = 200;
-msg.headers = { "Content-Type": "application/json; charset=utf-8" };
+// POST /api/students — Parameterized Query bảo vệ chống SQL Injection
+const dbPool = global.get('dbPool');
+const ev = evalScore(score);
+const [result] = await dbPool.execute(
+    'INSERT INTO sinh_vien (mssv, ho_ten, lop, diem_he_10, xep_loai) VALUES (?, ?, ?, ?, ?)',
+    [mssv, name, cls, score, ev.rank]
+);
+msg.statusCode = 201;
+msg.headers = { 'Content-Type': 'application/json; charset=utf-8' };
 msg.payload = {
     ok: 1,
-    msg: "Thành công",
-    author: "Nguyễn Văn Mạnh - K235480106082 - 59KMT",
-    score: score,
-    rank: rank,
-    grade: grade,
-    gpa4: gpa4
+    msg: 'Đã thêm sinh viên vào MariaDB thành công',
+    student: { id: result.insertId, mssv, name, class: cls, score, ...ev }
 };
-return msg;
 ```
 
-![Giao diện Node-RED Editor với 2 flow RESTful API](images/07_nodered_api_flows.png)
-*Hình 2.1: Kiến trúc 2 flow RESTful API (`http in` → `function` → `http response`) trong Node-RED Editor.*
+```javascript
+// GET /api/rank?score=X — Thuật toán xếp loại & quy đổi thang điểm tín chỉ
+let rank, grade, gpa4;
+if (score >= 8.5)      { rank = 'Giỏi';       grade = 'A';  gpa4 = 4.0; }
+else if (score >= 8.0) { rank = 'Khá';        grade = 'B+'; gpa4 = 3.5; }
+else if (score >= 7.0) { rank = 'Khá';        grade = 'B';  gpa4 = 3.0; }
+else if (score >= 6.5) { rank = 'Trung bình'; grade = 'C+'; gpa4 = 2.5; }
+else if (score >= 5.5) { rank = 'Trung bình'; grade = 'C';  gpa4 = 2.0; }
+else if (score >= 5.0) { rank = 'Trung bình'; grade = 'D+'; gpa4 = 1.5; }
+else if (score >= 4.0) { rank = 'Yếu';        grade = 'D';  gpa4 = 1.0; }
+else                   { rank = 'Yếu';        grade = 'F';  gpa4 = 0.0; }
+```
+
+![Giao diện Node-RED Editor với flow RESTful API](images/07_nodered_api_flows.png)
+*Hình 2.1: Kiến trúc các luồng RESTful API (`http in` → `function` → `http response`) trong Node-RED Editor.*
 
 ---
 
-### 3.3. Định tuyến API qua Nginx Reverse Proxy (Xử lý CORS & Mixed Content)
-
-Cấu hình `location /api/` trong `nginx/conf.d/default.conf` chuyển tiếp trực tiếp đường dẫn gốc (không có dấu `/` cuối ở `proxy_pass http://nodered:1880;`) giúp giữ nguyên tiền tố `/api/students` và `/api/rank` khi đi tới Node-RED:
+### 3.3. Định tuyến API qua Nginx Reverse Proxy & Phân tích bảo mật ứng dụng Web
 
 ```nginx
 location /api/ {
@@ -540,24 +543,29 @@ location /api/ {
 }
 ```
 
-**Lợi ích bảo mật đạt được:**
-1. **Loại bỏ lỗi CORS (Cross-Origin Resource Sharing):** Frontend và API nằm trên cùng một origin (`https://web1.nguyenmanh05.id.vn`), trình duyệt cho phép `fetch()` mà không bị chặn bởi Same-Origin Policy.
-2. **Loại bỏ lỗi Mixed Content:** Trình duyệt tải trang qua HTTPS và gọi API cũng qua HTTPS (`/api/...`), không gọi trực tiếp HTTP thuần tới cổng `1880`.
-3. **Ẩn cấu trúc dịch vụ Backend:** Client không cần biết cổng nội bộ `1880` của Node-RED.
+**05 lớp bảo mật đã áp dụng trong toàn bộ hệ thống:**
+1. **Chống lỗi CORS (Same-Origin Architecture):** Frontend (`/bt2/`) và API (`/api/`) cùng nằm trên một origin duy nhất `https://web1.nguyenmanh05.id.vn`, trình duyệt cho phép `fetch()` tự nhiên không bị Same-Origin Policy chặn.
+2. **Chống Mixed Content:** Toàn bộ request từ trình duyệt đi qua HTTPS; Cloudflare Tunnel thực hiện TLS Termination ở biên mạng.
+3. **Chống SQL Injection (SQLi):** Mọi câu truy vấn `SELECT`, `INSERT`, `DELETE` từ Node-RED tới MariaDB đều dùng **Prepared Statement / Parameterized Query (`?`)** qua `mysql2`, không bao giờ nối chuỗi trực tiếp dữ liệu người dùng vào SQL.
+4. **Chống Cross-Site Scripting (XSS):** Toàn bộ chuỗi dữ liệu sinh viên từ API trước khi hiển thị vào DOM bảng HTML đều đi qua hàm `escapeHtml()`.
+5. **Security Headers & Giảm thiểu bề mặt tấn công:** Nginx gắn `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `X-XSS-Protection: 1; mode=block`; cổng MariaDB `3306` và phpMyAdmin không expose trực tiếp ra host; toàn bộ bí mật nằm trong `.env`.
 
 ---
 
-### 3.4. Tích hợp Frontend HTML/JavaScript (`fetch` API)
+### 3.4. Tích hợp Frontend HTML/JavaScript (`fetch` API — CRUD, Tìm kiếm, Lọc & Dashboard Thống kê)
 
-Giao diện Frontend nằm trong thư mục `BT02_NguyenVanManh_K235480106082/web/` (được mount vào Nginx tại `/var/www/bt2`), hiển thị đầy đủ thông tin sinh viên thực hiện và sử dụng `fetch API` bất đồng bộ (`async/await`) để giao tiếp với backend Node-RED.
+Giao diện Frontend tại `BT02_NguyenVanManh_K235480106082/web/` (mount vào Nginx tại `/var/www/bt2`) cung cấp đầy đủ các tính năng tương tác trực tiếp với MariaDB:
+- **Dashboard Thống kê thời gian thực:** 4 thẻ KPI (Tổng SV, Điểm TB lớp, Điểm cao nhất, Điểm thấp nhất) và thanh biểu đồ phân bố học lực.
+- **Biểu mẫu thêm sinh viên (`POST /api/students`):** Lưu thẳng bản ghi mới vào `web_lab.sinh_vien` (có thể kiểm chứng ngay trong phpMyAdmin) và tự động cập nhật bảng + thống kê.
+- **Tìm kiếm & Lọc tức thì (`GET /api/students?q=&rank=`):** Có debounce 250ms, hỗ trợ xóa bản ghi (`DELETE /api/students/:id`) có xác nhận.
+- **Công cụ xếp loại & quy đổi điểm hệ 4 (`GET /api/rank?score=X`):** Kèm 5 nút thử nhanh các mức điểm và trường hợp lỗi validation HTTP 400.
 
 **Đoạn mã HTML tiêu biểu — `BT02_NguyenVanManh_K235480106082/web/index.html`:**
 
 ```html
 <header class="header">
     <div class="container">
-        <div class="logo"><span>Student API Demo</span></div>
-        <p class="subtitle">Bài Tập 2 — Node-RED RESTful API + Nginx Reverse Proxy</p>
+        <div class="logo"><span>Student API &amp; MariaDB Demo</span></div>
         <div class="student-info-bar">
             <span><strong>Sinh viên:</strong> Nguyễn Văn Mạnh</span>
             <span><strong>MSSV:</strong> K235480106082</span>
@@ -567,20 +575,13 @@ Giao diện Frontend nằm trong thư mục `BT02_NguyenVanManh_K235480106082/we
     </div>
 </header>
 
-<section id="students-section">
-    <button class="btn btn-primary" id="btn-fetch-students">Gọi API</button>
-    <pre class="json-output" id="students-json"></pre>
-    <table class="data-table">
-        <thead><tr><th>ID</th><th>Tên</th><th>Lớp</th><th>Điểm</th></tr></thead>
-        <tbody id="students-tbody"></tbody>
-    </table>
-</section>
-
-<section id="rank-section">
-    <input type="number" id="score-input" min="0" max="10" step="0.1" value="8.5">
-    <button class="btn btn-primary" id="btn-fetch-rank">Xếp loại</button>
-    <div class="result-rank" id="result-rank">—</div>
-</section>
+<form id="add-student-form" class="crud-form">
+    <input type="text" id="input-mssv" placeholder="MSSV (VD: K235480106099)" required>
+    <input type="text" id="input-name" placeholder="Họ và tên sinh viên" required>
+    <input type="text" id="input-class" value="59KMT" required>
+    <input type="number" id="input-score" min="0" max="10" step="0.1" required>
+    <button type="submit" class="btn btn-primary">Lưu vào MariaDB</button>
+</form>
 <script src="script.js"></script>
 ```
 
@@ -589,63 +590,70 @@ Giao diện Frontend nằm trong thư mục `BT02_NguyenVanManh_K235480106082/we
 ```javascript
 const API_BASE = '/api';
 
-// Gọi API danh sách sinh viên và render bảng + JSON
+// GET /api/students?q=&rank= — Truy vấn MariaDB, cập nhật KPI & bảng sinh viên
 async function fetchStudents() {
-    const response = await fetch(`${API_BASE}/students`);
+    const params = new URLSearchParams();
+    if (searchInput.value.trim()) params.set('q', searchInput.value.trim());
+    if (rankFilter.value) params.set('rank', rankFilter.value);
+    const qs = params.toString() ? `?${params.toString()}` : '';
+
+    const response = await fetch(`${API_BASE}/students${qs}`);
     const data = await response.json();
+    if (!response.ok || data.ok !== 1) throw new Error(data.msg);
 
-    if (!response.ok || data.ok !== 1) {
-        throw new Error(data.msg || 'Lỗi không xác định');
-    }
-
+    renderStats(data.stats);
     studentsJson.textContent = JSON.stringify(data, null, 2);
-    studentsTbody.innerHTML = '';
-    data.students.forEach(student => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td>${student.id}</td>
-            <td>${escapeHtml(student.name)}</td>
-            <td>${escapeHtml(student.class)}</td>
-            <td>${student.score}</td>
-        `;
-        studentsTbody.appendChild(tr);
-    });
+    // Render từng dòng bảng với escapeHtml() chống XSS
 }
 
-// Gọi API xếp loại điểm theo tham số người dùng nhập
-async function fetchRank() {
-    const scoreValue = scoreInput.value.trim();
-    const response = await fetch(`${API_BASE}/rank?score=${encodeURIComponent(scoreValue)}`);
-    const data = await response.json();
+// POST /api/students — Lưu sinh viên mới trực tiếp xuống MariaDB
+const response = await fetch(`${API_BASE}/students`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mssv, name, class: cls, score: Number(score) })
+});
 
-    if (!response.ok || data.ok !== 1) {
-        throw new Error(data.msg || 'Lỗi không xác định');
-    }
-
-    resultRank.textContent = data.rank;
-    resultScore.textContent = `Điểm: ${data.score}`;
-    rankJson.textContent = JSON.stringify(data, null, 2);
-}
+// DELETE /api/students/:id — Xóa bản ghi trong MariaDB
+await fetch(`${API_BASE}/students/${encodeURIComponent(id)}`, { method: 'DELETE' });
 ```
 
 ---
 
-### 3.5. Minh chứng kiểm thử vận hành thực tế Bài tập 2 qua tên miền thật
+### 3.5. Minh chứng kiểm thử vận hành thực tế & Ma trận Kịch bản Kiểm thử (Test Cases)
 
-1. **Kiểm thử trực tiếp Endpoint JSON trên trình duyệt qua tên miền thật (`https://web1.nguyenmanh05.id.vn/api/students`):**
+#### Ảnh chụp màn hình kiểm thử trên trình duyệt qua tên miền thật
+
+1. **Kiểm thử trực tiếp Endpoint JSON (`https://web1.nguyenmanh05.id.vn/api/students`):**
 
 ![Kết quả JSON trực tiếp từ Endpoint API qua tên miền thật](images/08_api_json_endpoint.png)
 *Hình 2.2: Endpoint `https://web1.nguyenmanh05.id.vn/api/students` trả về dữ liệu JSON chuẩn UTF-8 qua giao thức HTTPS.*
 
-2. **Kiểm thử giao diện Web Frontend gọi API (`https://web1.nguyenmanh05.id.vn/bt2/`):** Hiển thị thông tin sinh viên thực hiện, trạng thái thành công (HTTP 200, cùng origin HTTPS, không lỗi CORS / Mixed Content), dữ liệu JSON phản hồi và bảng danh sách 4 sinh viên:
+2. **Kiểm thử giao diện Web Frontend gọi API (`https://web1.nguyenmanh05.id.vn/bt2/`):**
 
 ![Giao diện Frontend gọi API thành công qua tên miền thật](images/09_bt2_frontend_students_rank.png)
-*Hình 2.3: Giao diện Web Bài tập 2 tại `https://web1.nguyenmanh05.id.vn/bt2/` gọi thành công API `/api/students` qua HTTPS cùng origin (không lỗi CORS / Mixed Content), hiển thị đầy đủ JSON và bảng 4 sinh viên.*
+*Hình 2.3: Giao diện Web Bài tập 2 tại `https://web1.nguyenmanh05.id.vn/bt2/` gọi thành công API `/api/students` qua HTTPS cùng origin (không lỗi CORS / Mixed Content), hiển thị đầy đủ JSON và bảng sinh viên.*
 
 3. **Kiểm thử xử lý lỗi Validation (nhập điểm ngoài phạm vi `[0, 10]`):**
 
 ![Kiểm thử trả về HTTP 400 và hiển thị thông báo lỗi Validation](images/10_bt2_api_validation_error.png)
 *Hình 2.4: Minh chứng kiểm thử trường hợp nhập dữ liệu không hợp lệ — API trả mã HTTP 400 và giao diện hiển thị thông báo lỗi rõ ràng.*
+
+#### Bảng Ma trận Kiểm thử Hộp đen thực tế (Black-box Test Cases Matrix)
+
+| ID | Kịch bản kiểm thử | Yêu cầu / Đầu vào thực tế | Kết quả kỳ vọng | Kết quả thực tế |
+|---|---|---|---|---|
+| TC01 | Virtual Host Website 1 | `GET https://web1.nguyenmanh05.id.vn` | HTTP `200`, hiện Student Portal + thông tin SV | ✅ PASS |
+| TC02 | Virtual Host Website 2 | `GET https://web2.nguyenmanh05.id.vn` | HTTP `200`, hiện Technology Hub + thông tin SV | ✅ PASS |
+| TC03 | Cloudflare Tunnel SSL/TLS | Kiểm tra dashboard & chứng chỉ HTTPS | Cả 2 tunnel `Healthy`, HTTPS hợp lệ | ✅ PASS |
+| TC04 | Kết nối phpMyAdmin ↔ MariaDB | Truy cập `/pma/` vào `web_lab.sinh_vien` | HTTP `200`, hiện 4 bản ghi tiếng Việt UTF-8 | ✅ PASS |
+| TC05 | API đọc danh sách từ MariaDB | `GET https://web1.nguyenmanh05.id.vn/api/students` | HTTP `200`, `source: "MariaDB (web_lab.sinh_vien)"`, đủ `stats` (`avgScore: 7.88`) | ✅ PASS |
+| TC06 | API thêm sinh viên vào MariaDB | `POST /api/students` (`K235480106099`, `Phạm Minh Tuấn`, `8.8`) | HTTP `201 Created`, tự xếp loại `Giỏi / A / 4.0`, lưu vào DB | ✅ PASS |
+| TC07 | API chống trùng khóa `mssv` | `POST /api/students` trùng `K235480106099` | HTTP `409 Conflict`, `error: "DUPLICATE_MSSV"` | ✅ PASS |
+| TC08 | API tìm kiếm trên MariaDB | `GET /api/students?q=K235480106099` | HTTP `200`, trả đúng 1 bản ghi khớp | ✅ PASS |
+| TC09 | API xóa sinh viên khỏi MariaDB | `DELETE /api/students/5` | HTTP `200`, `deletedId: 5`, bản ghi bị xóa khỏi DB | ✅ PASS |
+| TC10 | API xếp loại điểm hợp lệ | `GET /api/rank?score=8.5` | HTTP `200`, `rank: "Giỏi"`, `grade: "A"`, `gpa4: 4` | ✅ PASS |
+| TC11 | API Validation điểm `> 10` | `GET /api/rank?score=11` | HTTP `400`, `error: "SCORE_TOO_HIGH"` | ✅ PASS |
+| TC12 | API Validation chuỗi sai / thiếu | `GET /api/rank?score=8.5abc` và `GET /api/rank` | HTTP `400`, `INVALID_SCORE` / `MISSING_SCORE` | ✅ PASS |
 
 ---
 
@@ -655,41 +663,44 @@ async function fetchRank() {
 
 | STT | Lỗi kỹ thuật gặp phải | Nguyên nhân gốc rễ | Phương pháp khắc phục |
 |---|---|---|---|
-| 1 | Trình duyệt chặn request bằng lỗi **CORS** và **Mixed Content** | Gọi trực tiếp `http://localhost:1880/api/...` từ trang web đang chạy trên `https://web1.nguyenmanh05.id.vn` (khác scheme và khác origin). | Định tuyến `location /api/` qua Nginx Reverse Proxy tới `http://nodered:1880` và đổi frontend dùng đường dẫn tương đối cùng origin `const API_BASE = '/api'`. |
-| 2 | API trả về lỗi `404 Not Found` khi gọi qua Nginx | Viết nhầm `proxy_pass http://nodered:1880/;` (có dấu `/` ở cuối) khiến Nginx cắt mất tiền tố `/api/`, gửi sang Node-RED thành `/students` thay vì `/api/students`. | Bỏ dấu `/` ở cuối thành `proxy_pass http://nodered:1880;` để Nginx giữ nguyên toàn bộ URI `/api/...`. |
-| 3 | Chuỗi sai định dạng như `8.5abc` vẫn được chấp nhận là hợp lệ | Hàm `parseFloat("8.5abc")` chỉ đọc phần số ở đầu chuỗi và trả về `8.5` thay vì báo lỗi. | Chuyển sang dùng `Number(scoreParam)` kết hợp kiểm tra `isNaN(score)` và rỗng `''` để từ chối chính xác mọi chuỗi chứa ký tự không hợp lệ. |
-| 4 | API trả về mã HTTP `200` dù rơi vào nhánh lỗi Validation | Node `http response` bị gán cứng `statusCode = "200"` trong cấu hình node, ghi đè lên `msg.statusCode = 400` thiết lập từ node `function`. | Để trống trường `Status code` trên node `HTTP Response Rank` để Node-RED lấy động từ `msg.statusCode` (`200` hoặc `400`). |
-| 5 | Sửa file `flows.json` trên máy host nhưng Node-RED chưa cập nhật | Named volume `nodered_data` giữ bản `flows.json` cũ bên trong `/data`. | Mount trực tiếp `./nodered/flows.json:/data/flows.json` trong `docker-compose.yml` và khởi động lại `docker compose restart nodered`. |
+| 1 | Trình duyệt chặn request bằng lỗi **CORS** và **Mixed Content** | Gọi trực tiếp `http://localhost:1880/api/...` từ trang web chạy trên `https://web1.nguyenmanh05.id.vn` (khác scheme và khác origin). | Định tuyến `location /api/` qua Nginx Reverse Proxy tới `http://nodered:1880` và đặt `const API_BASE = '/api'` cùng origin. |
+| 2 | API trả về lỗi `404 Not Found` khi gọi qua Nginx | Viết nhầm `proxy_pass http://nodered:1880/;` (có dấu `/` ở cuối) khiến Nginx cắt mất tiền tố `/api/`. | Bỏ dấu `/` ở cuối thành `proxy_pass http://nodered:1880;` để giữ nguyên URI `/api/...`. |
+| 3 | Node-RED khởi chạy trước khi MariaDB sẵn sàng nhận kết nối | `depends_on` mặc định chỉ chờ container MariaDB start chứ không chờ dịch vụ SQL bên trong khởi tạo xong. | Thêm `healthcheck` cho MariaDB và cấu hình `depends_on: mariadb: condition: service_healthy` trên service `nodered`. |
+| 4 | Chuỗi sai định dạng như `8.5abc` vẫn được chấp nhận là hợp lệ | Hàm `parseFloat("8.5abc")` chỉ đọc phần số ở đầu chuỗi và trả về `8.5`. | Chuyển sang dùng `Number(scoreParam)` kết hợp kiểm tra `isNaN(score)` và chuỗi rỗng `''`. |
+| 5 | Nguy cơ lộ mật khẩu CSDL nếu lưu cứng trong `flows.json` | File `flows.json` được commit lên GitHub Public để chấm bài. | Khởi tạo `mysql2` Connection Pool trong `nodered/settings.js` đọc `process.env.MARIADB_PASSWORD` từ `.env` và truy cập qua `global.get('dbPool')`. |
 
 #### Kiến thức rút ra
-- Nắm vững kiến trúc **Client – Reverse Proxy – Backend API** trong ứng dụng web thực tế, hiểu rõ bản chất và cách khắc phục triệt để các vấn đề bảo mật trình duyệt (**CORS**, **Mixed Content**, chống **XSS** bằng hàm `escapeHtml`).
-- Hiểu cách xây dựng nhanh RESTful API theo tư duy hướng luồng (Flow-based Programming) trên **Node-RED**, thiết kế mã trạng thái HTTP chuẩn (`200 OK`, `400 Bad Request`) và cấu trúc JSON nhất quán.
-- Biết cách tích hợp Frontend thuần bằng **Fetch API (`async/await`)** với đầy đủ trải nghiệm người dùng (trạng thái loading, hiển thị bảng trực quan, xử lý lỗi rõ ràng).
+- Nắm vững kiến trúc **Full-Stack Web hiện đại**: `Client (HTML/JS)` → `Cloudflare HTTPS` → `Nginx Reverse Proxy` → `Node-RED RESTful API` → `MariaDB` (kết nối trọn vẹn cả 5 dịch vụ trong Docker Compose).
+- Thành thạo thiết kế RESTful API chuẩn mã trạng thái HTTP (`200`, `201`, `400`, `404`, `409`, `500`), xây dựng thuật toán xử lý & thống kê dữ liệu theo thời gian thực.
+- Hiểu sâu và áp dụng thực tế các nguyên tắc bảo mật Web quan trọng: **Same-Origin/CORS**, **HTTPS/Mixed Content**, **Parameterized Query chống SQL Injection**, **HTML Escaping chống XSS** và **quản lý bí mật bằng biến môi trường**.
 
 ---
 
-## 4. Hướng dẫn triển khai và tái lập hệ thống
+## 4. Hướng dẫn triển khai, tái lập hệ thống và hướng phát triển
 
-### Bước 1: Thiết lập tệp biến môi trường `.env`
+### Triển khai và tái lập hệ thống
 ```bash
+# Bước 1: Thiết lập tệp biến môi trường .env
 cd BT01_NguyenVanManh_K235480106082
 cp .env.example .env
-# Mở tệp .env và điền mật khẩu MariaDB cùng Cloudflare Tunnel Token thực tế
-```
+# Điền MARIADB_ROOT_PASSWORD, MARIADB_PASSWORD, CLOUDFLARE_TUNNEL_TOKEN, CLOUDFLARE_TUNNEL_TOKEN_WEB2
 
-### Bước 2: Khởi chạy toàn bộ hệ thống (Bài 1 + Bài 2 kế thừa)
-```bash
-docker compose config
-docker compose --profile tunnel up -d
+# Bước 2: Build Node-RED (kèm driver mysql2) và khởi chạy toàn bộ hệ thống
+docker compose --profile tunnel up -d --build
 docker compose --profile tunnel ps
 ```
 
-### Bước 3: Kiểm tra hoạt động
+### Các điểm truy cập kiểm thử
 - **Website 1 (Student Portal):** `https://web1.nguyenmanh05.id.vn`
 - **Website 2 (Technology Hub):** `https://web2.nguyenmanh05.id.vn`
-- **Bài tập 2 — Giao diện Frontend API Demo:** `https://web1.nguyenmanh05.id.vn/bt2/` (hoặc `https://api.nguyenmanh05.id.vn`)
-- **Bài tập 2 — Endpoint API JSON:**
-  - `https://web1.nguyenmanh05.id.vn/api/students`
-  - `https://web1.nguyenmanh05.id.vn/api/rank?score=8.5`
-- **Node-RED Editor (local):** `http://localhost:1880`
-- **phpMyAdmin (local proxy):** `http://localhost/pma/`
+- **Bài tập 2 — Giao diện Full-Stack CRUD & Thống kê:** `https://web1.nguyenmanh05.id.vn/bt2/`
+- **Bài tập 2 — Các Endpoint RESTful API:**
+  - `GET / POST https://web1.nguyenmanh05.id.vn/api/students`
+  - `DELETE https://web1.nguyenmanh05.id.vn/api/students/:id`
+  - `GET https://web1.nguyenmanh05.id.vn/api/rank?score=8.5`
+- **Node-RED Editor (local):** `http://localhost:1880` · **phpMyAdmin (local proxy):** `http://localhost/pma/`
+
+### Hướng phát triển mở rộng
+1. **Xác thực & Phân quyền (Authentication/RBAC):** Tích hợp JWT (JSON Web Token) để phân quyền Giảng viên (CRUD đầy đủ) và Sinh viên (chỉ xem/tra cứu điểm).
+2. **Sao lưu CSDL tự động:** Thiết lập cron job `mariadb-dump` định kỳ lưu snapshot dữ liệu `web_lab` sang dịch vụ lưu trữ đám mây.
+3. **CI/CD & Giám sát (Observability):** Kết nối GitHub Actions tự động kiểm tra cấu hình (`docker compose config`, `nginx -t`) và tích hợp Prometheus + Grafana theo dõi lưu lượng truy cập & thời gian phản hồi API.

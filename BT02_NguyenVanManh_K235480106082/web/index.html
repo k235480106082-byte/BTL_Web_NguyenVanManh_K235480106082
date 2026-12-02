@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài Tập 2 - Node-RED API Demo | Nguyễn Văn Mạnh (K235480106082)</title>
+    <title>Bài Tập 2 - Full-Stack Node-RED API & MariaDB | Nguyễn Văn Mạnh (K235480106082)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,9 +15,9 @@
                     <circle cx="9" cy="7" r="4"/>
                     <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
                 </svg>
-                <span>Student API Demo</span>
+                <span>Student API &amp; MariaDB Demo</span>
             </div>
-            <p class="subtitle">Bài Tập 2 — Node-RED RESTful API + Nginx Reverse Proxy (Kế thừa hạ tầng Bài 1)</p>
+            <p class="subtitle">Bài Tập 2 — Full-Stack: Frontend JS → Nginx Reverse Proxy → Node-RED RESTful API ↔ MariaDB</p>
             <div class="student-info-bar">
                 <span><strong>Sinh viên:</strong> Nguyễn Văn Mạnh</span>
                 <span><strong>MSSV:</strong> K235480106082</span>
@@ -29,66 +29,127 @@
     </header>
 
     <main class="main">
+        <!-- Real-time Analytics from MariaDB -->
+        <section class="section" id="stats-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Thống Kê Lớp Học Thời Gian Thực (MariaDB)</h2>
+                    <span class="endpoint">web_lab.sinh_vien</span>
+                </div>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Tổng sinh viên</span>
+                        <span class="kpi-value" id="stat-total">—</span>
+                    </div>
+                    <div class="kpi-card kpi-blue">
+                        <span class="kpi-label">Điểm trung bình lớp</span>
+                        <span class="kpi-value" id="stat-avg">—</span>
+                    </div>
+                    <div class="kpi-card kpi-green">
+                        <span class="kpi-label">Điểm cao nhất</span>
+                        <span class="kpi-value" id="stat-max">—</span>
+                    </div>
+                    <div class="kpi-card kpi-amber">
+                        <span class="kpi-label">Điểm thấp nhất</span>
+                        <span class="kpi-value" id="stat-min">—</span>
+                    </div>
+                </div>
+                <div class="dist-card">
+                    <div class="dist-title">Phân bố xếp loại học lực</div>
+                    <div class="dist-bar" id="dist-bar"></div>
+                    <div class="dist-legend" id="dist-legend"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRUD Students Section -->
         <section class="section" id="students-section">
             <div class="container">
                 <div class="section-header">
-                    <h2>API: Danh Sách Sinh Viên</h2>
-                    <span class="endpoint">GET /api/students</span>
+                    <h2>Quản Lý Danh Sách Sinh Viên (CRUD MariaDB)</h2>
+                    <span class="endpoint">GET / POST / DELETE /api/students</span>
                 </div>
+
+                <!-- Add Student Form (POST /api/students) -->
+                <div class="card form-card">
+                    <h3 class="sub-card-title">Thêm sinh viên mới vào cơ sở dữ liệu MariaDB</h3>
+                    <form id="add-student-form" class="crud-form">
+                        <input type="text" id="input-mssv" placeholder="MSSV (VD: K235480106099)" required>
+                        <input type="text" id="input-name" placeholder="Họ và tên sinh viên" required>
+                        <input type="text" id="input-class" placeholder="Lớp (VD: 59KMT)" value="59KMT" required>
+                        <input type="number" id="input-score" min="0" max="10" step="0.1" placeholder="Điểm (0-10)" required>
+                        <button type="submit" class="btn btn-primary" id="btn-add-student">Lưu vào MariaDB</button>
+                    </form>
+                    <div class="form-feedback" id="add-feedback"></div>
+                </div>
+
+                <!-- Filter + Table Card -->
                 <div class="card">
-                    <div class="card-header">
-                        <button class="btn btn-primary" id="btn-fetch-students">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 18a5 5 0 0 0-10 0M12 2v6"/>
-                            </svg>
-                            <span>Gọi API</span>
-                        </button>
+                    <div class="card-header toolbar-header">
+                        <div class="toolbar-controls">
+                            <input type="text" id="search-input" class="toolbar-input" placeholder="Tìm theo tên, MSSV, lớp...">
+                            <select id="rank-filter" class="toolbar-select">
+                                <option value="">Tất cả xếp loại</option>
+                                <option value="Giỏi">Giỏi</option>
+                                <option value="Khá">Khá</option>
+                                <option value="Trung bình">Trung bình</option>
+                                <option value="Yếu">Yếu</option>
+                            </select>
+                            <button class="btn btn-primary" id="btn-fetch-students">
+                                <span>Tải lại DB</span>
+                            </button>
+                        </div>
                         <span class="status-indicator" id="students-status"></span>
                     </div>
                     <div class="loading" id="students-loading">
                         <div class="spinner"></div>
-                        <p>Đang tải dữ liệu...</p>
+                        <p>Đang truy vấn MariaDB...</p>
                     </div>
                     <div class="error" id="students-error"></div>
-                    <div class="data-display" id="students-data">
-                        <pre class="json-output" id="students-json"></pre>
-                    </div>
                     <div class="table-wrapper" id="students-table-wrapper">
                         <table class="data-table" id="students-table">
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Tên</th>
+                                    <th>MSSV</th>
+                                    <th>Họ tên</th>
                                     <th>Lớp</th>
-                                    <th>Điểm</th>
+                                    <th>Hệ 10</th>
+                                    <th>Chữ / Hệ 4</th>
+                                    <th>Xếp loại</th>
+                                    <th>Thao tác</th>
                                 </tr>
                             </thead>
                             <tbody id="students-tbody"></tbody>
                         </table>
                     </div>
+                    <div class="json-toggle">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" id="toggle-students-json" checked>
+                            <span class="checkmark"></span>
+                            Hiển thị JSON phản hồi từ Node-RED API
+                        </label>
+                    </div>
+                    <div class="data-display" id="students-data">
+                        <pre class="json-output" id="students-json"></pre>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- Rank Algorithm Section -->
         <section class="section" id="rank-section">
             <div class="container">
                 <div class="section-header">
-                    <h2>API: Xếp Loại Điểm</h2>
+                    <h2>API: Xếp Loại &amp; Quy Đổi Điểm Hệ 4</h2>
                     <span class="endpoint">GET /api/rank?score=8.5</span>
                 </div>
                 <div class="card">
                     <div class="input-group">
-                        <label for="score-input">Nhập điểm hệ 10 (0 - 10) để xếp loại & quy đổi hệ 4:</label>
+                        <label for="score-input">Nhập điểm hệ 10 (0 - 10) để xếp loại &amp; quy đổi hệ 4:</label>
                         <div class="input-wrapper">
                             <input type="number" id="score-input" min="0" max="10" step="0.1" placeholder="Ví dụ: 8.5" value="8.5">
                             <button class="btn btn-primary" id="btn-fetch-rank">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                    <polyline points="14 2 14 8 20 8"/>
-                                    <line x1="16" y1="13" x2="8" y2="13"/>
-                                    <line x1="16" y1="17" x2="8" y2="17"/>
-                                    <polyline points="10 9 9 9 8 9"/>
-                                </svg>
                                 <span>Xếp loại</span>
                             </button>
                         </div>
@@ -126,28 +187,29 @@
             </div>
         </section>
 
+        <!-- API Info Section -->
         <section class="section info-section">
             <div class="container">
-                <h2>Thông Tin API</h2>
+                <h2>Đặc Tả 04 RESTful API (Node-RED ↔ MariaDB)</h2>
                 <div class="info-grid">
                     <div class="info-card">
-                        <h3>GET /api/students</h3>
-                        <p>Trả về danh sách 4 sinh viên mẫu với thông tin: ID, Tên, Lớp, Điểm.</p>
-                        <div class="example-response">
-                            <strong>Response:</strong>
-                            <pre>{ "ok": 1, "msg": "Thành công", "students": [...] }</pre>
-                        </div>
+                        <h3>CRUD /api/students</h3>
+                        <ul>
+                            <li><strong>GET /api/students?q=&amp;rank=:</strong> Truy vấn MariaDB + thống kê lớp.</li>
+                            <li><strong>POST /api/students:</strong> Validate &amp; INSERT (Parameterized Query chống SQL Injection).</li>
+                            <li><strong>DELETE /api/students/:id:</strong> Xóa bản ghi theo ID trong MariaDB.</li>
+                        </ul>
                     </div>
                     <div class="info-card">
                         <h3>GET /api/rank?score=X</h3>
-                        <p>Xếp loại điểm theo thang điểm 10:</p>
+                        <p>Thuật toán quy đổi điểm hệ 10 → Điểm chữ → Hệ 4:</p>
                         <ul>
-                            <li><strong>≥ 8.5:</strong> Giỏi</li>
-                            <li><strong>≥ 7.0:</strong> Khá</li>
-                            <li><strong>≥ 5.0:</strong> Trung bình</li>
-                            <li><strong>< 5.0:</strong> Yếu</li>
+                            <li><strong>≥ 8.5:</strong> Giỏi (A · 4.0)</li>
+                            <li><strong>7.0 – 8.4:</strong> Khá (B / B+ · 3.0 – 3.5)</li>
+                            <li><strong>5.0 – 6.9:</strong> Trung bình (D+ / C / C+ · 1.5 – 2.5)</li>
+                            <li><strong>&lt; 5.0:</strong> Yếu (D / F · 0.0 – 1.0)</li>
                         </ul>
-                        <p class="validation-note">Validation: thiếu score, không phải số, < 0, > 10</p>
+                        <p class="validation-note">Validation HTTP 400: thiếu score, không phải số, &lt; 0, &gt; 10</p>
                     </div>
                 </div>
             </div>
