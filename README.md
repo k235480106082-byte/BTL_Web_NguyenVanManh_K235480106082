@@ -86,8 +86,7 @@ BTL_Web_NguyenVanManh_K235480106082/
 │       ├── index.html
 │       ├── style.css
 │       └── script.js
-└── tools/
-    └── export_pdf.py                               # Công cụ xuất README.md + ảnh sang PDF chuẩn in ấn
+└── BaoCao_BTL_LTW_NguyenVanManh_K235480106082.pdf  # Báo cáo PDF bản in
 ```
 
 ---
@@ -693,10 +692,4 @@ docker compose --profile tunnel ps
   - `https://web1.nguyenmanh05.id.vn/api/students`
   - `https://web1.nguyenmanh05.id.vn/api/rank?score=8.5`
 - **Node-RED Editor (local):** `http://localhost:1880`
-
-### Bước 4: Xuất báo cáo PDF bản in từ Markdown
-Sau khi đã lưu đầy đủ ảnh chụp màn hình thật vào thư mục `images/`, chạy lệnh sau để tự động tạo file PDF chuẩn in ấn (gồm Trang bìa **BÀI TẬP LỚN**, Trang 1 thông tin cá nhân và toàn bộ nội dung + hình ảnh):
-```bash
-python tools/export_pdf.py
-```
-File đầu ra: `BaoCao_BTL_LTW_NguyenVanManh_K235480106082.pdf`.
+- **phpMyAdmin (local proxy):** `http://localhost/pma/`
