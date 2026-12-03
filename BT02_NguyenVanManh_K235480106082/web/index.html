@@ -21,7 +21,7 @@
             <div class="student-info-bar">
                 <span><strong>Sinh viên:</strong> Nguyễn Văn Mạnh</span>
                 <span><strong>MSSV:</strong> K235480106082</span>
-                <span><strong>Lớp:</strong> 59KMT</span>
+                <span><strong>Lớp:</strong> K59KTP</span>
                 <span><strong>Học phần:</strong> Lập trình Web</span>
                 <span><strong>GVHD:</strong> Đỗ Duy Cốp</span>
             </div>
@@ -76,7 +76,7 @@
                     <form id="add-student-form" class="crud-form">
                         <input type="text" id="input-mssv" placeholder="MSSV (VD: K235480106099)" required>
                         <input type="text" id="input-name" placeholder="Họ và tên sinh viên" required>
-                        <input type="text" id="input-class" placeholder="Lớp (VD: 59KMT)" value="59KMT" required>
+                        <input type="text" id="input-class" placeholder="Lớp (VD: K59KTP)" value="K59KTP" required>
                         <input type="number" id="input-score" min="0" max="10" step="0.1" placeholder="Điểm (0-10)" required>
                         <button type="submit" class="btn btn-primary" id="btn-add-student">Lưu vào MariaDB</button>
                     </form>
@@ -148,7 +148,7 @@
                     <div class="input-group">
                         <label for="score-input">Nhập điểm hệ 10 (0 - 10) để xếp loại &amp; quy đổi hệ 4:</label>
                         <div class="input-wrapper">
-                            <input type="number" id="score-input" min="0" max="10" step="0.1" placeholder="Ví dụ: 8.5" value="8.5">
+                            <input type="text" inputmode="decimal" id="score-input" placeholder="Ví dụ: 8.5 hoặc 11" value="8.5">
                             <button class="btn btn-primary" id="btn-fetch-rank">
                                 <span>Xếp loại</span>
                             </button>
@@ -177,7 +177,7 @@
                     </div>
                     <div class="json-toggle">
                         <label class="checkbox-wrapper">
-                            <input type="checkbox" id="toggle-json">
+                            <input type="checkbox" id="toggle-json" checked>
                             <span class="checkmark"></span>
                             Hiển thị JSON gốc
                         </label>
@@ -218,7 +218,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Bài Tập 2 - Lập trình Web | Sinh viên: <strong>Nguyễn Văn Mạnh</strong> — MSSV: <strong>K235480106082</strong> — Lớp: <strong>59KMT</strong> — Giảng viên: Đỗ Duy Cốp</p>
+            <p>&copy; 2026 Bài Tập 2 - Lập trình Web | Sinh viên: <strong>Nguyễn Văn Mạnh</strong> — MSSV: <strong>K235480106082</strong> — Lớp: <strong>K59KTP</strong> — Giảng viên: Đỗ Duy Cốp</p>
         </div>
     </footer>
 

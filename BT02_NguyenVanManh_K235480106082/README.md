@@ -290,7 +290,7 @@ server {
 
 - **Sinh viên thực hiện:** Nguyễn Văn Mạnh
 - **Mã sinh viên:** K235480106082
-- **Lớp:** 59KMT
+- **Lớp:** K59KTP
 - **Môn học:** Lập Trình Web
 - **Giảng viên hướng dẫn:** Đỗ Duy Cốp
 - **Tên dự án:** `btl-bt2-nguyenvanmanh-k235480106082` (kế thừa hạ tầng `btl-web-nguyenvanmanh-k235480106082`)

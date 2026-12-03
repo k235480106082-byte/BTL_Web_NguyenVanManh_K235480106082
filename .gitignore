@@ -6,9 +6,12 @@
 cloudflared/cert.pem
 cloudflared/config.yml
 
-# File đề bài nháp cục bộ
+# File đề bài nháp & Word chỉnh sửa cục bộ
 bài tập lớn - lập_trình_web.txt
 1796046031159_*.jpg
+NVMANH.docx
+test*.docx
+~$*.docx
 
 # Temporary / OS files
 *.tmp

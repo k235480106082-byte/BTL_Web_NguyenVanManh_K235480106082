@@ -1,5 +1,5 @@
 // Student API & MariaDB Full-Stack Demo - Bài Tập 2
-// Sinh viên: Nguyễn Văn Mạnh - MSSV: K235480106082 - Lớp: 59KMT
+// Sinh viên: Nguyễn Văn Mạnh - MSSV: K235480106082 - Lớp: K59KTP
 
 document.addEventListener('DOMContentLoaded', function() {
     const API_BASE = '/api';
@@ -227,6 +227,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const data = await response.json();
             hide(rankLoading);
 
+            rankJson.textContent = formatJson(data);
+            if (toggleJson.checked) show(rankJson);
+
             if (!response.ok || data.ok !== 1) {
                 throw new Error(data.msg || 'Lỗi không xác định');
             }
@@ -243,9 +246,6 @@ document.addEventListener('DOMContentLoaded', function() {
             resultScore.textContent = `Điểm hệ 10: ${data.score}${gradeInfo}`;
             resultMessage.textContent = getRankMessage(data.rank, data.score);
             show(rankResult);
-
-            rankJson.textContent = formatJson(data);
-            if (toggleJson.checked) show(rankJson);
         } catch (error) {
             hide(rankLoading);
             showError(rankError, `Lỗi: ${error.message}`);

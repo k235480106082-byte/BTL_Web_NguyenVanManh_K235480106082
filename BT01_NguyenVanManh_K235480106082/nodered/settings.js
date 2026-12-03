@@ -1,6 +1,6 @@
 /**
  * Cấu hình Node-RED kết nối trực tiếp MariaDB thông qua biến môi trường (.env)
- * Sinh viên: Nguyễn Văn Mạnh - MSSV: K235480106082 - Lớp: 59KMT
+ * Sinh viên: Nguyễn Văn Mạnh - MSSV: K235480106082 - Lớp: K59KTP
  * Bảo mật: Không hardcode mật khẩu trong flows.json; sử dụng Connection Pool + Parameterized Query.
  */
 const mysql = require('mysql2/promise');

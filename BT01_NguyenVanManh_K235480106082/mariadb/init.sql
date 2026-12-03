@@ -1,5 +1,5 @@
 -- Khởi tạo bảng dữ liệu mẫu cho học phần Lập trình Web
--- Sinh viên thực hiện: Nguyễn Văn Mạnh - MSSV: K235480106082 - Lớp: 59KMT
+-- Sinh viên thực hiện: Nguyễn Văn Mạnh - MSSV: K235480106082 - Lớp: K59KTP
 
 CREATE TABLE IF NOT EXISTS sinh_vien (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS sinh_vien (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO sinh_vien (mssv, ho_ten, lop, diem_he_10, xep_loai) VALUES
-('K235480106082', 'Nguyễn Văn Mạnh', '59KMT', 9.00, 'Giỏi'),
+('K235480106082', 'Nguyễn Văn Mạnh', 'K59KTP', 9.00, 'Giỏi'),
 ('K235480106001', 'Nguyễn Văn An', 'K59 KMT.K01', 8.50, 'Giỏi'),
 ('K235480106002', 'Trần Thị Bình', 'K59 KMT.K01', 7.50, 'Khá'),
 ('K235480106003', 'Lê Minh David', 'K59 KMT.K02', 6.50, 'Trung bình');

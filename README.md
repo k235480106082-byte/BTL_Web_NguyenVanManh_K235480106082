@@ -6,9 +6,9 @@
 |---|---|
 | **Họ và tên sinh viên** | Nguyễn Văn Mạnh |
 | **Mã sinh viên (MSSV)** | K235480106082 |
-| **Lớp** | 59KMT |
+| **Lớp** | K59KTP |
 | **Tên học phần** | Lập trình Web |
-| **Giảng viên hướng dẫn** | Đỗ Duy Cốp |
+| **Giảng viên hướng dẫn** | ThS. Đỗ Duy Cốp |
 | **Tên dự án (Project Name)** | `BTL_Web_NguyenVanManh_K235480106082` |
 | **Tên miền triển khai thực tế** | `https://web1.nguyenmanh05.id.vn` · `https://web2.nguyenmanh05.id.vn` · `https://web1.nguyenmanh05.id.vn/bt2/` |
 | **Kho lưu trữ GitHub (Public)** | https://github.com/k235480106082-byte/BTL_Web_NguyenVanManh_K235480106082 |
@@ -41,7 +41,7 @@
 
 Dự án hoàn thiện trọn vẹn 02 bài tập lớn học phần **Lập trình Web** theo kiến trúc **Full-Stack Microservices**: không chỉ khởi chạy độc lập 05 dịch vụ (`nginx`, `nodered`, `mariadb`, `phpmyadmin`, `cloudflared`), hệ thống còn **liên kết xuyên suốt cả 05 dịch vụ thành một vòng khép kín hoàn chỉnh** — giao diện Web công khai qua HTTPS (Cloudflare Tunnel) gọi 04 RESTful API qua Nginx Reverse Proxy tới Node-RED, và Node-RED truy vấn/ghi dữ liệu trực tiếp xuống cơ sở dữ liệu MariaDB (`web_lab.sinh_vien`) có thể quản trị đồng thời qua phpMyAdmin.
 
-Toàn bộ tên dự án, kho lưu trữ GitHub, thư mục làm việc, tên container/network/volume và giao diện các website đều chứa đầy đủ thông tin định danh sinh viên **Nguyễn Văn Mạnh — MSSV: K235480106082 — Lớp: 59KMT**.
+Toàn bộ tên dự án, kho lưu trữ GitHub, thư mục làm việc, tên container/network/volume và giao diện các website đều chứa đầy đủ thông tin định danh sinh viên **Nguyễn Văn Mạnh — MSSV: K235480106082 — Lớp: K59KTP**.
 
 ```text
 BTL_Web_NguyenVanManh_K235480106082/
@@ -298,7 +298,7 @@ Nginx sử dụng kỹ thuật **Name-based Virtual Hosting** đọc HTTP `Host`
 - **`phpmyadmin.local` / `localhost/pma/`** → Reverse proxy tới `http://phpmyadmin:80`.
 - **`nodered.local` / `nodered.nguyenmanh05.id.vn`** → Reverse proxy tới `http://nodered:1880` hỗ trợ nâng cấp WebSocket (`Upgrade`, `Connection "upgrade"`).
 
-Cả 02 website đều hiển thị nổi bật thông tin cá nhân sinh viên thực hiện (**Nguyễn Văn Mạnh — MSSV: K235480106082 — Lớp: 59KMT — Học phần: Lập trình Web — Giảng viên: Đỗ Duy Cốp**) ngay vùng đầu trang (Hero) và cuối trang (Footer).
+Cả 02 website đều hiển thị nổi bật thông tin cá nhân sinh viên thực hiện (**Nguyễn Văn Mạnh — MSSV: K235480106082 — Lớp: K59KTP — Học phần: Lập trình Web — Giảng viên: Đỗ Duy Cốp**) ngay vùng đầu trang (Hero) và cuối trang (Footer).
 
 **Đoạn mã cấu hình tiêu biểu — `BT01_NguyenVanManh_K235480106082/nginx/conf.d/default.conf`:**
 
@@ -390,7 +390,7 @@ Container nginx:80 (Virtual Host theo Host header)
 
 ### 2.6. Minh chứng kiểm thử vận hành thực tế Bài tập 1
 
-1. **Truy cập Website 1 (`https://web1.nguyenmanh05.id.vn`)** qua trình duyệt với HTTPS hợp lệ, hiển thị đầy đủ giao diện Student Portal và thông tin sinh viên Nguyễn Văn Mạnh (K235480106082 — 59KMT):
+1. **Truy cập Website 1 (`https://web1.nguyenmanh05.id.vn`)** qua trình duyệt với HTTPS hợp lệ, hiển thị đầy đủ giao diện Student Portal và thông tin sinh viên Nguyễn Văn Mạnh (K235480106082 — K59KTP):
 
 ![Website 1 chạy thực tế trên domain web1.nguyenmanh05.id.vn](images/04_web1_domain_browser.png)
 *Hình 1.4: Minh chứng Website 1 (`https://web1.nguyenmanh05.id.vn`) hoạt động thực tế trên trình duyệt (Full-screen kèm URL, Taskbar và ngày giờ hệ thống).*
@@ -479,7 +479,7 @@ Nginx Reverse Proxy (:80)
   "ok": 1,
   "msg": "Thành công (Dữ liệu trực tiếp từ MariaDB)",
   "source": "MariaDB (web_lab.sinh_vien)",
-  "author": "Nguyễn Văn Mạnh - K235480106082 - 59KMT",
+  "author": "Nguyễn Văn Mạnh - K235480106082 - K59KTP",
   "stats": {
     "total": 4,
     "filtered": 4,
@@ -489,7 +489,7 @@ Nginx Reverse Proxy (:80)
     "distribution": { "Giỏi": 2, "Khá": 1, "Trung bình": 1, "Yếu": 0 }
   },
   "students": [
-    { "id": 1, "mssv": "K235480106082", "name": "Nguyễn Văn Mạnh", "class": "59KMT", "score": 9, "rank": "Giỏi", "grade": "A", "gpa4": 4 }
+    { "id": 1, "mssv": "K235480106082", "name": "Nguyễn Văn Mạnh", "class": "K59KTP", "score": 9, "rank": "Giỏi", "grade": "A", "gpa4": 4 }
   ]
 }
 ```
@@ -569,7 +569,7 @@ Giao diện Frontend tại `BT02_NguyenVanManh_K235480106082/web/` (mount vào N
         <div class="student-info-bar">
             <span><strong>Sinh viên:</strong> Nguyễn Văn Mạnh</span>
             <span><strong>MSSV:</strong> K235480106082</span>
-            <span><strong>Lớp:</strong> 59KMT</span>
+            <span><strong>Lớp:</strong> K59KTP</span>
             <span><strong>Học phần:</strong> Lập trình Web</span>
         </div>
     </div>
@@ -578,7 +578,7 @@ Giao diện Frontend tại `BT02_NguyenVanManh_K235480106082/web/` (mount vào N
 <form id="add-student-form" class="crud-form">
     <input type="text" id="input-mssv" placeholder="MSSV (VD: K235480106099)" required>
     <input type="text" id="input-name" placeholder="Họ và tên sinh viên" required>
-    <input type="text" id="input-class" value="59KMT" required>
+    <input type="text" id="input-class" value="K59KTP" required>
     <input type="number" id="input-score" min="0" max="10" step="0.1" required>
     <button type="submit" class="btn btn-primary">Lưu vào MariaDB</button>
 </form>
@@ -704,3 +704,60 @@ docker compose --profile tunnel ps
 1. **Xác thực & Phân quyền (Authentication/RBAC):** Tích hợp JWT (JSON Web Token) để phân quyền Giảng viên (CRUD đầy đủ) và Sinh viên (chỉ xem/tra cứu điểm).
 2. **Sao lưu CSDL tự động:** Thiết lập cron job `mariadb-dump` định kỳ lưu snapshot dữ liệu `web_lab` sang dịch vụ lưu trữ đám mây.
 3. **CI/CD & Giám sát (Observability):** Kết nối GitHub Actions tự động kiểm tra cấu hình (`docker compose config`, `nginx -t`) và tích hợp Prometheus + Grafana theo dõi lưu lượng truy cập & thời gian phản hồi API.
+
+---
+
+## 5. SƠ ĐỒ KIẾN TRÚC, TUẦN TỰ, ERD & ĐỐI CHIẾU YÊU CẦU
+
+### 5.1. Sơ đồ kiến trúc tổng thể và triển khai 06 container Docker
+![Sơ đồ kiến trúc tổng thể và triển khai 06 container Docker trên WSL2](docs/diagrams/diag1_architecture_docker.png)
+
+### 5.2. Biểu đồ tuần tự (Sequence Diagram) gọi Full-Stack RESTful API cùng origin
+![Biểu đồ tuần tự luồng gọi Full-Stack RESTful API cùng origin](docs/diagrams/diag2_sequence_api.png)
+
+### 5.3. Sơ đồ thực thể liên kết (ERD) cơ sở dữ liệu `web_lab` & mô hình chuẩn hóa 3NF mở rộng
+![Sơ đồ ERD cơ sở dữ liệu web_lab và mô hình chuẩn hóa 3NF mở rộng](docs/diagrams/diag4_erd_mariadb.png)
+
+### 5.4. Sơ đồ luồng xử lý 04 RESTful API trong Node-RED kết nối MariaDB
+![Sơ đồ luồng xử lý 04 RESTful API trong Node-RED kết nối MariaDB](docs/diagrams/diag3_nodered_db_flow.png)
+
+### 5.5. Bảng đối chiếu yêu cầu chức năng & quy cách đề bài
+
+| Mã | Yêu cầu chức năng & Quy cách | Minh chứng triển khai thực tế | Kết quả |
+|---|---|---|---|
+| **FR-01** | Môi trường ảo hóa Linux OS (WSL2) | Ubuntu 26.04.1 LTS (Kernel 6.18-WSL2) — `images/01_wsl_docker_version.png` | Đạt |
+| **FR-02** | Cài đặt Docker & Docker Compose | Docker Engine 29.8.0 & Compose v5.5.1 — `images/01_wsl_docker_version.png` | Đạt |
+| **FR-03** | Triển khai 05 nhóm dịch vụ bằng `docker-compose.yml` | 06 container mang tên SV đang chạy — `images/02_docker_compose_ps.png` | Đạt |
+| **FR-04** | Nginx Virtual Host 02 website / 02 tên miền phụ thật | `web1.nguyenmanh05.id.vn` & `web2.nguyenmanh05.id.vn` — `images/04`, `05` | Đạt |
+| **FR-05** | Công khai HTTPS qua Cloudflare Tunnel | 02 Tunnel `web1` & `web2` trạng thái Healthy — `images/03_cloudflare_tunnel_status.png` | Đạt |
+| **FR-06** | Quản trị MariaDB bằng phpMyAdmin (UTF-8) | Bảng `web_lab.sinh_vien` tiếng Việt UTF-8 & ERD — `images/06_phpmyadmin_mariadb.png` | Đạt |
+| **FR-07** | Node-RED API (`http in`, `function`, `http response`) nối DB | 04 RESTful API CRUD & Rank nối MariaDB — `images/07_nodered_api_flows.png` | Đạt |
+| **FR-08** | Nginx Reverse Proxy `/api/` chống CORS & Mixed Content | `location /api/` cùng origin HTTPS — `images/08_api_json_endpoint.png` | Đạt |
+| **FR-09** | Frontend HTML/CSS/JS gọi Fetch API & Validation 400 | Giao diện `/bt2/` hiển thị JSON, bảng SV & lỗi HTTP 400 (`score=11`) — `images/09`, `10` | Đạt |
+| **FR-10** | Định danh, 10 ảnh Full-screen, Tổng kết & GitHub Public | Repo `BTL_Web_NguyenVanManh_K235480106082` (Public), `README.md` + `images/` + PDF | Đạt |
+
+---
+
+## 6. PHỤ LỤC — BỘ LỆNH KIỂM THỬ NHANH (`curl` & MariaDB)
+
+```bash
+# 1. Kiểm tra mã HTTP của 02 tên miền phụ thực tế (kỳ vọng: 200 OK)
+curl -s -o /dev/null -w "web1: %{http_code}\n" https://web1.nguyenmanh05.id.vn
+curl -s -o /dev/null -w "web2: %{http_code}\n" https://web2.nguyenmanh05.id.vn
+
+# 2. Kiểm thử GET /api/students (dữ liệu MariaDB + thống kê lớp)
+curl -s https://web1.nguyenmanh05.id.vn/api/students
+
+# 3. Kiểm thử POST /api/students (thêm SV -> 201 Created, trùng MSSV -> 409)
+curl -i -X POST https://web1.nguyenmanh05.id.vn/api/students \
+  -H "Content-Type: application/json" \
+  -d '{"mssv":"K235480106099","name":"Phạm Minh Tuấn","class":"K59KTP","score":8.8}'
+
+# 4. Kiểm thử GET /api/rank (hợp lệ -> 200 OK; sai phạm vi -> 400 Bad Request)
+curl -s "https://web1.nguyenmanh05.id.vn/api/rank?score=8.5"
+curl -i "https://web1.nguyenmanh05.id.vn/api/rank?score=11"
+
+# 5. Đối chiếu trực tiếp dữ liệu UTF-8 trong MariaDB
+docker compose exec mariadb mariadb -u webuser -p web_lab \
+  --default-character-set=utf8mb4 -e "SELECT * FROM sinh_vien;"
+```
